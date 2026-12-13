@@ -1,0 +1,25 @@
+# tools/fetch-sdk.sh's default folder, and tools/ci.sh's build folders as CI and a by-hand full run name them
+.retroplug-sdk/
+build-ci/
+build-ci-full/
+build/
+# what retroplug-cli writes beside a test folder that imports its SDK (the declarations, for an editor)
+test/sdk/
+test/.rp-test-build/
+# risa's own files never enter this repo: they stay in the local resources tree (README, risa's data); nor does any
+# other binary (the repo holds none)
+*.nes
+*.sav
+*.srm
+*.bin
+*.rkit
+*.rit
+*.rik
+*.chr
+*.risong
+*.rplg
+*.wav
+*.png
+*.gz
+*.zip
+*.rppack

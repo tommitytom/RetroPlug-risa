@@ -1,0 +1,5 @@
+{
+  "extends": "./.retroplug-sdk/types/tsconfig.json",
+  "compilerOptions": { "module": "ES2022", "target": "ES2022" },
+  "include": ["ts", "test/cli", "test/parity", "types"]
+}

@@ -1,0 +1,6 @@
+# Pin these as text: git's binary-file heuristic can trip on UTF-8 in a comment and hide the real diff.
+*.ts    diff
+*.js    diff
+*.md    diff
+# The scripts run in Git Bash on Windows runners, whose checkout converts line endings (core.autocrlf).
+*.sh    text eol=lf
