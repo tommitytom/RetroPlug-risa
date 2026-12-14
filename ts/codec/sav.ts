@@ -1,8 +1,8 @@
-// Codec for the risa (NES/MMC5 tracker) battery save — the read side (M1: list songs).
+// Codec for the risa (NES/MMC5 tracker) battery save - the read side (M1: list songs).
 // The battery is the raw 64 KB MMC5 WRAM image (8 x 8 KB banks at CPU $6000-$7FFF). Saved songs
 // live in an "RSAV" catalog: a 0x100-byte header (magic / version / count / used) followed by
 // tightly-packed variable-length song records. Unlike LSDj's fixed 32-slot table + alloc bitmap,
-// risa's directory IS the record chain — each record header carries its own length, so listing
+// risa's directory IS the record chain - each record header carries its own length, so listing
 // songs is a header-only walk that also yields each song's version + length cheaply.
 //
 // Two catalog layouts exist and both are read here (mirrors risa's own tools/rom_patcher
@@ -16,7 +16,7 @@
 import { BANK_DATA, WRAM_BANK_SIZE, SAVE_MAGIC, SAVE_MAGIC_OFFSET, SONG_NAME_OFFSET, SONG_NAME_LEN, SAVE_CURRENT_ENTRY_OFFSET } from "./constants";
 import { readU16, writeU16, decodeName } from "./bytes";
 
-/** One saved song in the RSAV catalog — index + name, plus the record version and total byte length
+/** One saved song in the RSAV catalog - index + name, plus the record version and total byte length
  *  (both read cheaply from the record header, no payload decode). */
 export interface RisaSongInfo {
   index: number;
@@ -33,10 +33,10 @@ export interface CatalogLayout {
   version: number;
 }
 
-export const kSaveSize = 0x10000; // 64 KB — the normalized battery image size
-const kSaveSizeWithTail = 0x10400; // 65 KB — emulator/Everdrive .srm (64 KB + 1 KB tail)
-const kTruncatedSize = 0x8000; // 32 KB — MMC5 "rescue" dump (zero-extended to 64 KB)
-const kPocketSize = 0x40000; // 256 KB — Analogue Pocket wrapper (save is the first 64 KB)
+export const kSaveSize = 0x10000; // 64 KB - the normalized battery image size
+const kSaveSizeWithTail = 0x10400; // 65 KB - emulator/Everdrive .srm (64 KB + 1 KB tail)
+const kTruncatedSize = 0x8000; // 32 KB - MMC5 "rescue" dump (zero-extended to 64 KB)
+const kPocketSize = 0x40000; // 256 KB - Analogue Pocket wrapper (save is the first 64 KB)
 
 const kSaveHeaderSize = 0x100; // catalog header size; records start here (region-relative)
 const kRecHeader = 0x10; // per-record header size (length + name + version)
@@ -70,7 +70,7 @@ export function workingSongName(rawSave: Uint8Array): string | null {
   return decodeSongName(save.subarray(nameOff, nameOff + SONG_NAME_LEN));
 }
 
-/** The live working song (WRAM banks 0-3): its name + whether it is UNSAVED — i.e. not linked to any saved
+/** The live working song (WRAM banks 0-3): its name + whether it is UNSAVED - i.e. not linked to any saved
  *  catalog slot (the 'current entry' byte at bank-1 0x1e94 is 0xFF). null when there's no working song (the
  *  'N8T' magic is absent) or the container is unrecognized.
  *
@@ -85,8 +85,8 @@ export function workingSongInfo(rawSave: Uint8Array): { name: string; unsaved: b
     return null; // unrecognized container size
   }
   // A legacy (v1 @0x6000) catalog overlaps the working-song region (banks 0-3), so those bytes aren't a
-  // valid working song. Live batteries are always the current (v2) layout — the firmware migrates a legacy
-  // one on boot — so this only skips artificial legacy inputs (mirrors loadSongToWorkingInSav's requirement).
+  // valid working song. Live batteries are always the current (v2) layout - the firmware migrates a legacy
+  // one on boot - so this only skips artificial legacy inputs (mirrors loadSongToWorkingInSav's requirement).
   if (chooseCatalogLayout(save) === LEGACY_LAYOUT) return null;
   const magicOff = BANK_DATA * WRAM_BANK_SIZE + SAVE_MAGIC_OFFSET;
   for (let i = 0; i < SAVE_MAGIC.length; i++) if (save[magicOff + i] !== SAVE_MAGIC[i]) return null;
@@ -135,7 +135,7 @@ export function chooseCatalogLayout(save: Uint8Array): CatalogLayout | null {
 }
 
 /** True when `bytes` is a recognizable risa battery carrying a valid RSAV catalog (current v2 @0x8000 or
- *  legacy v1 @0x6000) — the gate for "is this a risa sav we can read songs from". Tolerant of the container
+ *  legacy v1 @0x6000) - the gate for "is this a risa sav we can read songs from". Tolerant of the container
  *  wrappers normalizeSaveContainer accepts (32 KB rescue / 64 KB / 65 KB .srm tail / Pocket). */
 export function isRisaSav(bytes: Uint8Array): boolean {
   let save: Uint8Array;
@@ -186,7 +186,7 @@ export function parseCatalog(
   return { version: layout.version, count, used, free: layout.size - kSaveHeaderSize - used, records };
 }
 
-/** List the saved songs in a risa battery — the risa analog of LSDj `listProjects`. Tolerant: accepts
+/** List the saved songs in a risa battery - the risa analog of LSDj `listProjects`. Tolerant: accepts
  *  any recognized container size, tries the current then legacy catalog layout, and returns [] (never
  *  throws) when no valid catalog is present or the catalog fails to parse. A cheap header-only walk. */
 export function listSongs(rawSave: Uint8Array): RisaSongInfo[] {
@@ -206,7 +206,7 @@ export function listSongs(rawSave: Uint8Array): RisaSongInfo[] {
 }
 
 // ---------------------------------------------------------------------------
-// Write side — byte-level catalog record ops. Faithful ports of risa's own
+// Write side - byte-level catalog record ops. Faithful ports of risa's own
 // tools/rom_patcher save_manager/catalog.js {writeRecord,deleteRecord,moveRecord,makeEmptySave}.
 // All mutate a normalized 64 KB image in place for a given layout; the record chain stays tightly
 // packed (record[i+1] starts where record[i] ends) and the header count/used stay in sync. The

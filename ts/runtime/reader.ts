@@ -1,5 +1,5 @@
 // The risa runtime-state reader: decode a live NES internal-RAM snapshot (rp::MemoryType::Ram,
-// $0000-$07FF) into typed RisaState. Pure — no backend/emulator dependency — so it runs identically in
+// $0000-$07FF) into typed RisaState. Pure - no backend/emulator dependency - so it runs identically in
 // the CLI/harness (fed by readMemory) and the plugin overlay (fed by the per-block readRam seam).
 // Resolve a layout once from the ROM version; call decodeRisaState(ram, layout) per frame.
 import { RISA_MODES, RISA_SCREENS, RISA_TRACKS, type RisaLayout, type RisaScreen, type RisaMode, type RisaState, type RisaTrackState } from "./types";

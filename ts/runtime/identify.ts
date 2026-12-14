@@ -1,6 +1,6 @@
 // Identify a risa ROM's app version by scanning the PRG for the ASCII "RISA V<major>.<minor>.<patch>"
 // marker (as risa's own tools/rom_patcher/src/rom.js does). NES ROMs carry no version field, and the
-// marker isn't at a fixed offset, so this scans — used by the runtime overlay (which has the whole ROM
+// marker isn't at a fixed offset, so this scans - used by the runtime overlay (which has the whole ROM
 // via readFile), NOT the 336-byte-header ROM provider. Returns e.g. "2.2.1", or null if not found.
 const MARKER = [0x52, 0x49, 0x53, 0x41, 0x20, 0x56]; // "RISA V"
 

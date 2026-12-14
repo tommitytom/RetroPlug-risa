@@ -1,5 +1,5 @@
 // Shared format constants for the risa song-record + working-RAM codecs. Ported verbatim from risa's
-// tools/rom_patcher/src/save_manager/constants.js and src/seq.h / src/seq_data.h — the counts, sentinels,
+// tools/rom_patcher/src/save_manager/constants.js and src/seq.h / src/seq_data.h - the counts, sentinels,
 // record-version gates, WRAM bank offsets, and init-time defaults the firmware itself uses.
 
 // --- Record / catalog versions ---
@@ -43,7 +43,7 @@ export const INST_TYPE_DMC = 3;
 // appear in v7 records), so risa distinguishes them by a marker byte instead - see ZSAW_MARKER below.
 export const INST_TYPE_ZSAW = 4;
 export const INST_TYPE_FIELD = 6; // byte offset of type within a 12-byte instrument
-export const INST_LAST_FIELD = 7; // table_idx (TABLE_EMPTY for none) — also legacy DMC kit index (<v4)
+export const INST_LAST_FIELD = 7; // table_idx (TABLE_EMPTY for none) - also legacy DMC kit index (<v4)
 export const INST_DMC_KIT_FIELD = 10; // DMC kit index (v4+)
 export const INST_ENV_A_FIELD = 1;
 export const INST_ENV_D_FIELD = 2;
@@ -58,7 +58,7 @@ export const INST_ZSAW_MARKER = 0xa5;
 export const ZSAW_TIMBRE_SAW_00 = 0;
 export const ZSAW_TIMBRE_SAW_7F = 1;
 
-// --- Working-RAM (banks 0..3) layout — src/seq_data.h ---
+// --- Working-RAM (banks 0..3) layout - src/seq_data.h ---
 export const WRAM_BANK_SIZE = 0x2000;
 export const WORKING_SIZE = 0x8000; // banks 0..3 (the catalog lives in banks 4..7 at 0x8000)
 
@@ -85,7 +85,7 @@ export const TABLE_WRAM_STRIDE = 128; // 16 rows * 8 (padded)
 export const TABLE_ROW_SERIALIZED = 6; // vol, transpose, fx1t, fx1v, fx2t, fx2v
 export const GROOVE_SIZE = 17; // 1 length + 16 steps
 
-// --- Working-song magic + init defaults — src/seq_data.h / src/seq_data.c seq_data_init ---
+// --- Working-song magic + init defaults - src/seq_data.h / src/seq_data.c seq_data_init ---
 export const SAVE_MAGIC = [0x4e, 0x38, 0x54]; // 'N' '8' 'T'
 export const SAVE_MAGIC_VER = 0x0c;
 

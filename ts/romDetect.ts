@@ -1,8 +1,8 @@
 // risa ROM detection. An NES ROM has no cartridge-title field (unlike Game Boy / LSDj), and risa's
-// "RISA V" ASCII marker lives deep in the PRG — far past the ~336-byte header a RomContext exposes. So
+// "RISA V" ASCII marker lives deep in the PRG - far past the ~336-byte header a RomContext exposes. So
 // we detect risa by its distinctive iNES 2.0 header fingerprint, all within the first 16 bytes:
 //   NES 2.0, mapper 5 (MMC5), battery, 64 KB PRG-NVRAM (the battery WRAM that holds the RSAV catalog).
-// That combination — an MMC5 cart with a 64 KB battery — is what has a risa song catalog to manage;
+// That combination - an MMC5 cart with a 64 KB battery - is what has a risa song catalog to manage;
 // it's effectively risa-unique. A rare false positive is harmless: the Songs menu simply reads an empty
 // catalog (listSongs returns []). (The header fingerprint approach; see docs/risa-integration-plan.md.)
 

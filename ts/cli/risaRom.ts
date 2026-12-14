@@ -1,4 +1,4 @@
-// `retroplug-cli risa-rom` — inspect, extract and edit the static assets (DPCM sample kits, themes, fonts)
+// `retroplug-cli risa-rom` - inspect, extract and edit the static assets (DPCM sample kits, themes, fonts)
 // inside a risa (NES/MMC5) `.nes` ROM, headlessly. The risa twin of ./lsdj-rom.ts, backed by the pure-TS
 // packages/risa's rom module; this is just the CLI surface (arg parsing + file I/O + WAV/JSON output). Kit compile
 // is the TypeScript kit compiler (host.kits.compile with risa's format); sample splicing
@@ -287,7 +287,7 @@ async function importSample(host: CliHost, args: string[]): Promise<void> {
   let slot: number;
   if (slotStr == null || slotStr === "next") {
     slot = slots.findIndex((x) => x == null);
-    if (slot < 0) throw new Error("kit is full (16 samples) — target a slot with --slot N");
+    if (slot < 0) throw new Error("kit is full (16 samples): target a slot with --slot N");
   } else {
     slot = parseInt(slotStr, 10);
     if (slot < 0 || slot >= KIT_SLOT_COUNT) throw new Error(`--slot ${slot} out of range (0..${KIT_SLOT_COUNT - 1})`);
@@ -308,7 +308,7 @@ function removeSample(host: CliHost, args: string[]): void {
   const rom = openRom(host, romPath);
   const { name, slots } = kitSlots(rom, kitIndex);
   if (slot < 0 || slot >= KIT_SLOT_COUNT || !slots[slot]) throw new Error(`slot ${slot} is not populated`);
-  slots[slot] = null; // empty the slot — its index is preserved (risa slots are index-addressed)
+  slots[slot] = null; // empty the slot - its index is preserved (risa slots are index-addressed)
   rom.setKit(kitIndex, assembleKitBank(name, slots));
   const out = flag(args, "--out") ?? romPath;
   if (!host.files.writeFileAtomic(out, rom.bytes())) throw new Error(`write failed: ${out}`);

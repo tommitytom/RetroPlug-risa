@@ -1,4 +1,4 @@
-// Expand a risa song RECORD into (and read it back from) the firmware's working-song RAM image — WRAM
+// Expand a risa song RECORD into (and read it back from) the firmware's working-song RAM image - WRAM
 // banks 0..3 (0x0000..0x7FFF), the 32 KB the tracker edits live. (The saved RSAV catalog lives in banks
 // 4..7 at 0x8000; see ./sav.ts.) This is the piece a future "Load song to working memory" needs: the
 // firmware boots showing whatever song sits in banks 0..3, keyed by the 'N8T' magic at bank-1 0x1E80.
@@ -7,7 +7,7 @@
 // seq_data_init defaults, overlay the record's present objects at their exact WRAM strides, stamp the
 // magic, and (for records older than v7) apply the same in-place DMC-kit-field + envelope migrations the
 // firmware applies on load. readWorking is the inverse, mirroring save_build_present_sets +
-// save_write_current_song: a working object is "present" iff its content is non-default — plus, exactly
+// save_write_current_song: a working object is "present" iff its content is non-default - plus, exactly
 // as the firmware does, a table referenced by a present instrument is emitted even when empty. Composed
 // with encodeRecord (./record.ts), readWorking(writeWorking(decodeRecord(rec))) reproduces a canonical
 // v7 record byte-for-byte.
@@ -93,13 +93,13 @@ const auxBase = (idx: number): number => bankOff(BANK_TABLES, AUX_SHARED_OFFSET 
 
 const grooveSerializedLen = (len: number): number => (len >= 1 && len <= 16 ? len : 16);
 
-/** A blank 32 KB working image (banks 0..3), byte-for-byte as src/seq_data.c seq_data_init leaves it —
+/** A blank 32 KB working image (banks 0..3), byte-for-byte as src/seq_data.c seq_data_init leaves it:
  *  every collection at its sentinel default. The 'N8T' magic is NOT stamped here (the firmware writes it
  *  separately on load); writeWorking stamps it. */
 export function initWorkingDefaults(): Uint8Array {
   const w = new Uint8Array(WORKING_SIZE);
 
-  // Banks 0 & 3: phrases — every 4-byte row [NOTE_EMPTY, INST_EMPTY, FX_NONE, 0].
+  // Banks 0 & 3: phrases - every 4-byte row [NOTE_EMPTY, INST_EMPTY, FX_NONE, 0].
   for (const bank of [BANK_PHRASES, BANK_PHRASES_HI]) {
     const base = bankOff(bank, 0);
     for (let o = 0; o < WRAM_BANK_SIZE; o += 4) {
@@ -193,7 +193,7 @@ function migrateInstruments(w: Uint8Array, version: number): void {
   }
 }
 
-/** Overlay a decoded record onto a fresh working image (banks 0..3) and stamp the working-song magic —
+/** Overlay a decoded record onto a fresh working image (banks 0..3) and stamp the working-song magic:
  *  the byte-level equivalent of the firmware loading `rec` into working memory. */
 export function writeWorking(rec: RisaRecord): Uint8Array {
   const w = initWorkingDefaults();
@@ -277,7 +277,7 @@ function auxEmpty(w: Uint8Array, base: number): boolean {
   return true;
 }
 
-/** Read a working image (banks 0..3) back into a current-version (v7) record model — the inverse of
+/** Read a working image (banks 0..3) back into a current-version (v7) record model - the inverse of
  *  writeWorking, mirroring the firmware's save_build_present_sets + save_write_current_song. */
 export function readWorking(w: Uint8Array): RisaRecord {
   const rec: RisaRecord = {

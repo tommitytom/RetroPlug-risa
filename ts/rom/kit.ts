@@ -15,7 +15,7 @@ import {
 } from "@retroplug/tracker/nes/constants";
 import { isBankPopulated } from "@retroplug/tracker/nes/kitBank";
 
-/** Derive the three metadata-mirror rows for a kit slot from a bank's own bytes (no model needed) —
+/** Derive the three metadata-mirror rows for a kit slot from a bank's own bytes (no model needed):
  *  risa's rom_upgrade.js updateRomKitMetadataFromBank. Used so a bank splice can update the mirror. */
 export function deriveMetaFromBank(bank: Uint8Array): {
   nameBytes: Uint8Array;

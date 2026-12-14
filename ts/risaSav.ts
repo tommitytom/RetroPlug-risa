@@ -1,4 +1,4 @@
-// Top-level risa save barrel — the import surface for the app/UI (menus, stores) and tests, mirroring
+// Top-level risa save barrel - the import surface for the app/UI (menus, stores) and tests, mirroring
 // @retroplug/lsdj's barrel. Exposes the catalog reader/writer plus the song-payload codec (record <-> model <->
 // working-RAM).
 export {

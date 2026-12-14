@@ -1,7 +1,7 @@
-// Byte-level risa catalog song operations — the risa analog of ./lsdjSongOps.ts. Each op normalizes
+// Byte-level risa catalog song operations - the risa analog of ./lsdjSongOps.ts. Each op normalizes
 // the incoming battery to a fresh 64 KB image, edits the RSAV catalog in the layout that's present
 // (current v2 @0x8000 or legacy v1 @0x6000), and returns the new 64 KB image. Records are treated as
-// OPAQUE blobs — no song-payload round-trip (that model is lossy; mirrors the LSDj rule). The menu
+// OPAQUE blobs - no song-payload round-trip (that model is lossy; mirrors the LSDj rule). The menu
 // edit cycle is: readSram -> op -> writeFileAtomic(.sav) -> loadSram (cold boot).
 //
 // Delete / reorder / add-record / replace-record + record extraction (for export) treat records as
@@ -29,7 +29,7 @@ import { BANK_DATA, WRAM_BANK_SIZE, SAVE_CURRENT_ENTRY_OFFSET } from "./codec/co
 /** Normalize to a fresh, editable 64 KB image + the catalog layout present in it. Throws if there is
  *  no valid RSAV catalog to edit. */
 function editable(rawSave: Uint8Array): { save: Uint8Array; layout: CatalogLayout } {
-  const save = normalizeSaveContainer(rawSave).save; // a fresh copy — safe to mutate
+  const save = normalizeSaveContainer(rawSave).save; // a fresh copy - safe to mutate
   const layout = chooseCatalogLayout(save);
   if (!layout) throw new Error("No RSAV catalog to edit in this save");
   return { save, layout };
@@ -111,7 +111,7 @@ export function addSongRecordToSav(rawSave: Uint8Array, record: Uint8Array): Uin
 
 /** Copy the songs at the given SOURCE catalog `indices` from `src` into `target`, appended as new slots
  *  (byte-exact records). Best-effort fill, matching the LSDj sibling: a record that can't be read (bad
- *  index) OR won't fit (the catalog is full / out of space) is SKIPPED, not fatal — every song that fits is
+ *  index) OR won't fit (the catalog is full / out of space) is SKIPPED, not fatal - every song that fits is
  *  still imported. addSongRecordToSav works on a fresh copy and writeRecord's space check throws before any
  *  write, so a skipped record leaves `out` byte-identical (no partial corruption). */
 export function importSongsFromSav(target: Uint8Array, src: Uint8Array, indices: number[]): Uint8Array {
@@ -122,21 +122,21 @@ export function importSongsFromSav(target: Uint8Array, src: Uint8Array, indices:
     try {
       out = addSongRecordToSav(out, record);
     } catch {
-      // no room for THIS record (full / out of catalog space) — keep what already fit, try the rest
+      // no room for THIS record (full / out of catalog space) - keep what already fit, try the rest
     }
   }
   return out;
 }
 
 /** Load the saved song at `index` into the working-song region (WRAM banks 0-3) of a fresh battery, so
- *  a cold boot comes up showing it — the risa analog of LSDj loadSongToWorking. The catalog (banks 4-7)
+ *  a cold boot comes up showing it - the risa analog of LSDj loadSongToWorking. The catalog (banks 4-7)
  *  is preserved. Returns null when there is no current-layout catalog, the slot is out of range, or the
  *  record is malformed. Requires the CURRENT (v2 @0x8000) layout: the working song occupies banks 0-3,
- *  which a legacy catalog (@0x6000, banks 3-7) overlaps — but the firmware migrates a legacy battery to
+ *  which a legacy catalog (@0x6000, banks 3-7) overlaps - but the firmware migrates a legacy battery to
  *  current on boot, so the live readSram the menu operates on is always current-layout. */
 export function loadSongToWorkingInSav(rawSave: Uint8Array, index: number): Uint8Array | null {
   try {
-    const save = normalizeSaveContainer(rawSave).save; // a fresh copy — safe to mutate
+    const save = normalizeSaveContainer(rawSave).save; // a fresh copy - safe to mutate
     if (chooseCatalogLayout(save) !== CURRENT_LAYOUT) return null; // the working song needs banks 0-3 free
     const record = recordBytesAt(save, CURRENT_LAYOUT, index);
     if (!record) return null;
@@ -154,7 +154,7 @@ export function loadSongToWorkingInSav(rawSave: Uint8Array, index: number): Uint
   }
 }
 
-/** The live WORKING song (WRAM banks 0-3) encoded as a catalog record — the source for exporting or saving
+/** The live WORKING song (WRAM banks 0-3) encoded as a catalog record - the source for exporting or saving
  *  the working song. null when the container is unrecognized. (readWorking reads banks 0-3 straight off the
  *  64 KB image; encodeRecord serializes it into a self-describing record, same as a catalog entry.) */
 export function workingSongRecord(rawSave: Uint8Array): Uint8Array | null {
@@ -286,7 +286,7 @@ function matchesSlot(save: Uint8Array, index: number): boolean {
  *     duplicate of the song the user has been editing, which is the opposite of what "save my work" means.
  *   - UNLINKED (0xff): append past the last catalog entry, initializing a blank v2 catalog when absent. */
 export function saveWorkingToCatalog(rawSave: Uint8Array): Uint8Array {
-  const save = normalizeSaveContainer(rawSave).save; // a fresh copy — safe to mutate
+  const save = normalizeSaveContainer(rawSave).save; // a fresh copy - safe to mutate
   const record = encodeRecord(readWorking(save));
   const before = chooseCatalogLayout(save);
 

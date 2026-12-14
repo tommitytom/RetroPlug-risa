@@ -1,5 +1,5 @@
 // The `risa-assets` feature role: a per-system, NON-DESTRUCTIVE list of risa ROM asset overrides
-// (replaced themes / fonts) — the risa twin of ./lsdjAssetsRole.ts. It carries NO DSP behaviour: the base
+// (replaced themes / fonts) - the risa twin of ./lsdjAssetsRole.ts. It carries NO DSP behaviour: the base
 // `.nes` on disk is never touched; the overrides are folded into the base ROM in memory at CONSTRUCT time
 // (the onConstruct hook), so `effective ROM = base ROM + overrides`, rebuilt on every load. The override
 // manifest is the persisted source of truth (it round-trips through the project's role config). THEMES are
@@ -22,14 +22,14 @@ import {
 export const RISA_CHR_BANK_SIZE = CHR_BANK_SIZE;
 
 /** One asset override for `slot`. THEMES are palette indices, stored INLINE as a readable `theme` object
- *  (name + 7 "0xNN" role indices — no file, no base64). FONTS and KITS are binary, so they LINK their file
+ *  (name + 7 "0xNN" role indices - no file, no base64). FONTS and KITS are binary, so they LINK their file
  *  on disk by `path` (a `.chr` bank / a pre-built 8 KB `.rkit` DMC bank, read at construct). A kit override
  *  with `erase: true` empties the slot instead (a "delete this kit" override). `name` is a display label. */
 export type RisaAssetOverride = RitAssetOverride;
 
 const overrideSchema = ritOverrideSchema;
 
-// The role config: just the override list (empty by default — a risa cart with no replacements).
+// The role config: just the override list (empty by default - a risa cart with no replacements).
 const risaAssetsSchema = z.object({
   overrides: z.array(overrideSchema).default([]),
 });
@@ -67,7 +67,7 @@ export function applyOverridesToRom(
   return rom.bytes();
 }
 
-// Load-time hook: fold the overrides into the base ROM and hand native the patched bytes. Additive — a
+// Load-time hook: fold the overrides into the base ROM and hand native the patched bytes. Additive - a
 // no-op when there are no overrides or when romBytes is already set.
 function applyAssetOverrides(spec: ConstructSpec, host: Host<"files" | "png">, config: Record<string, unknown>): ConstructSpec {
   const overrides = readOverrides(config);

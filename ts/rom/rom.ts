@@ -1,10 +1,10 @@
-// RisaRom — a pure-TS view/patcher over a risa (NES/MMC5) .nes image, mirroring ../../lsdj/rom/rom.ts.
+// RisaRom - a pure-TS view/patcher over a risa (NES/MMC5) .nes image, mirroring ../../lsdj/rom/rom.ts.
 // A .nes is mostly opaque program code, so this reads the asset sections (themes / fonts) out of the raw
 // bytes and patches them IN PLACE, leaving everything else byte-identical. Construct with fromBytes (which
-// clones, so the caller's buffer is never mutated); after patching, hand bytes() to writeFileAtomic — or,
+// clones, so the caller's buffer is never mutated); after patching, hand bytes() to writeFileAtomic - or,
 // for a non-destructive override, feed bytes() through the risa-assets role's spec.romBytes channel.
 //
-// All asset OFFSETS are DERIVED from the iNES header (computeLayout) — nothing is hard-coded. The theme
+// All asset OFFSETS are DERIVED from the iNES header (computeLayout) - nothing is hard-coded. The theme
 // table + the kit-metadata mirror are located by a 6-byte magic scan; the CHR font slots + the 32 DPCM
 // kit banks are position-deterministic (chrOffset / kitOffset + slot*0x2000).
 
@@ -80,7 +80,7 @@ function isKitMetaCandidate(bytes: Uint8Array, off: number, start: number, end: 
 }
 
 /** Locate the kit-metadata mirror: try the hint offsets, then a bounded scan of [HEADER_SIZE, kitOffset).
- *  The scan is mandatory — in risa 2.2.1 the mirror sits past both hints (at 0x215EA). -1 when absent. */
+ *  The scan is mandatory - in risa 2.2.1 the mirror sits past both hints (at 0x215EA). -1 when absent. */
 function findKitMetaMagic(bytes: Uint8Array, kitOffset: number): number {
   const start = HEADER_SIZE;
   const end = Math.min(bytes.length, kitOffset);
@@ -183,7 +183,7 @@ export class RisaRom {
     this.rom.set(bytes.subarray(0, CHR_BANK_SIZE), off);
   }
 
-  /** The font slots, for a menu inventory (CHR has no name table — just slot indices). */
+  /** The font slots, for a menu inventory (CHR has no name table - just slot indices). */
   fonts(): { slot: number }[] {
     return Array.from({ length: this.chrFontSlotCount }, (_v, slot) => ({ slot }));
   }
@@ -235,7 +235,7 @@ export class RisaRom {
     return out;
   }
 
-  /** Splice a whole 8 KB kit bank into slot `idx` — does NOT touch the mirror (use setKit for that). */
+  /** Splice a whole 8 KB kit bank into slot `idx` - does NOT touch the mirror (use setKit for that). */
   setKitBank(idx: number, bank: Uint8Array): void {
     if (!this.layout || idx < 0 || idx >= KIT_BANK_COUNT) return;
     this.rom.set(bank.subarray(0, KIT_BANK_SIZE), this.kitBankOffset(idx));
@@ -257,7 +257,7 @@ export class RisaRom {
   }
 
   /** Splice a compiled 8 KB kit bank into slot `idx` AND update the resident mirror from the bank's own
-   *  bytes — the dual-write, so the on-device kit list can't go stale. This is the splice callers want. */
+   *  bytes - the dual-write, so the on-device kit list can't go stale. This is the splice callers want. */
   setKit(idx: number, bank: Uint8Array): void {
     this.setKitBank(idx, bank);
     const meta = deriveMetaFromBank(bank);

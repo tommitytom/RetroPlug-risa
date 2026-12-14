@@ -1,6 +1,6 @@
 // risa runtime-state model: the transient PLAYBACK/UI state a reader extracts from a live NES internal
-// RAM snapshot (rp::MemoryType::Ram, $0000-$07FF) — is-playing, tempo, per-track song/chain/phrase
-// position, active screen/cursor — NOT the saved catalog (that is the sav codec in ../codec). risa keeps
+// RAM snapshot (rp::MemoryType::Ram, $0000-$07FF) - is-playing, tempo, per-track song/chain/phrase
+// position, active screen/cursor - NOT the saved catalog (that is the sav codec in ../codec). risa keeps
 // all of this in the 2 KB internal RAM (src/seq.h notes the vars are extern "for access from test/UI
 // code"), so unlike LSDj's banked GB WRAM the reader needs no bank juggling. Addresses come from the
 // build's cc65/VICE labels (symbols.generated.ts).
@@ -46,7 +46,7 @@ export interface RisaState {
   tracks: RisaTrackState[]; // one per RISA_TRACKS
 }
 
-// A resolved internal-RAM offset layout for one risa version — the subset of symbols.generated.ts the
+// A resolved internal-RAM offset layout for one risa version - the subset of symbols.generated.ts the
 // reader consumes (all addresses in $0000-$07FF).
 export interface RisaLayout {
   version: string;

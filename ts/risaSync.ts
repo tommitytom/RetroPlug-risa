@@ -1,5 +1,5 @@
 // The risa host-sync byte protocol (the NES/MMC5 tracker, driven over the EverDrive N8 Pro receive FIFO).
-// NOT MIDI: a raw byte stream that reuses MIDI status VALUES — 0xF8/0xFA/0xFC are real System Real-Time
+// NOT MIDI: a raw byte stream that reuses MIDI status VALUES - 0xF8/0xFA/0xFC are real System Real-Time
 // (clock/start/stop); 0xF9 52 ss cc tt is risa's PRIVATE locate packet, borrowing 0xF9 (undefined in real
 // MIDI). The `rp.risa.sync` node (script/nodes/risaSync.ts) generates these from the DAW transport and sends
 // them on its `bytes` output → the N8 FIFO. Pure + unit-tested (./test/risaSync.test.ts).
@@ -7,15 +7,15 @@
 // Protocol reference: risa's docs/sync/host-sync-protocol.md (2.3.0 and later). The 4-byte arm an early
 // prototype used is REJECTED by released risa, so the 5-byte form is the only one.
 
-/** Locate-packet status byte (System Real-Time 0xF9 — unused by real MIDI, so safe to reuse). */
+/** Locate-packet status byte (System Real-Time 0xF9 - unused by real MIDI, so safe to reuse). */
 export const RISA_LOCATE_STATUS = 0xf9;
 /** Locate sub-command byte (arm + seek). */
 export const RISA_LOCATE_SUB = 0x52;
-/** Transport start — plays the most-recently-armed locate. */
+/** Transport start - plays the most-recently-armed locate. */
 export const RISA_START = 0xfa;
 /** One 24-PPQN sequencer clock tick. */
 export const RISA_CLOCK = 0xf8;
-/** Transport stop — gate clocks immediately, then stop. */
+/** Transport stop - gate clocks immediately, then stop. */
 export const RISA_STOP = 0xfc;
 /** risa clocks its sequencer at 24 pulses per quarter note. */
 export const RISA_PPQN = 24;

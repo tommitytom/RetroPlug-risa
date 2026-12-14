@@ -1,10 +1,10 @@
-// Codec for a risa (NES/MMC5 tracker) catalog song RECORD — the payload after the 16-byte header.
+// Codec for a risa (NES/MMC5 tracker) catalog song RECORD - the payload after the 16-byte header.
 //
 // The payload is NOT compressed. Each collection is a sparse "presence bitset + per-object row-mask
 // delta-vs-default" encoding: a bitset says which objects are non-empty, then for each present object a
 // row bitmask says which rows differ from that object's default, then only those rows' raw bytes follow.
 // Absent objects and default rows cost zero bytes. This is a faithful port of risa's own
-// tools/rom_patcher/src/save_manager/record_codec.js (parseSongRecord / makeRecord) — the decoded shape
+// tools/rom_patcher/src/save_manager/record_codec.js (parseSongRecord / makeRecord) - the decoded shape
 // mirrors that oracle exactly so goldens cross-check byte-for-byte. Version-gated (record versions 2..7):
 // the phrase bitset widens 16->32 bytes at v6 (count 128->255) and the table bitset 2->4 bytes at v2; the
 // aux note lane appears at v3 (two lanes v3/v4, one from v5, its own bitset from v6).
@@ -38,7 +38,7 @@ import {
 } from "./constants";
 import { readU16, writeU16, decodeName, encodeName } from "./bytes";
 
-/** A decoded risa song record — flat typed-array collections mirroring record_codec.js parseSongRecord.
+/** A decoded risa song record - flat typed-array collections mirroring record_codec.js parseSongRecord.
  *  Each collection element is either the object's raw row bytes or null (absent). */
 export interface RisaRecord {
   recordVersion: number;

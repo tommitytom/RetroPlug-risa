@@ -1,4 +1,4 @@
-// The risa implementation of AssetCatalog — the base-ROM asset parse (relocated verbatim from the menu's old
+// The risa implementation of AssetCatalog - the base-ROM asset parse (relocated verbatim from the menu's old
 // risaInventory). No overrides here (that's the role config, read live at the menu) and no memoization (the UI
 // caches the file read). The file-dialog Export/Replace stay in the menu (they own the .rit/.chr/.rkit formats).
 import { readAssetOverrides, type AssetCatalog, type AssetSlot } from "@retroplug/tracker/assetCatalog";

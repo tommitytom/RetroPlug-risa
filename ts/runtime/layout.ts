@@ -5,15 +5,15 @@
 import { RISA_SYMBOLS } from "./symbols.generated";
 import type { RisaLayout } from "./types";
 
-// Some risa releases share an identical internal-RAM layout — cc65 didn't move the BSS/ZP variables the
-// reader tracks between those builds — so rather than duplicate a symbol table (and need that version's
+// Some risa releases share an identical internal-RAM layout - cc65 didn't move the BSS/ZP variables the
+// reader tracks between those builds - so rather than duplicate a symbol table (and need that version's
 // label file), alias the version to the one whose snapshot we have. 2.2.0 → 2.2.1 is verified empirically:
-// decoding a live 2.2.0 core with the 2.2.1 addresses yields a coherent state — seq_mode, tempo, screen,
+// decoding a live 2.2.0 core with the 2.2.1 addresses yields a coherent state - seq_mode, tempo, screen,
 // and per-track playback positions all decode and advance correctly (test/cli/layout-220.test.ts).
 const VERSION_ALIASES: Record<string, string> = { "2.2.0": "2.2.1" };
 
 // `version` is the ROM's real version (what a RisaState reports); `symbolsKey` is the snapshot the
-// addresses come from — the same as `version` unless it was resolved through VERSION_ALIASES.
+// addresses come from - the same as `version` unless it was resolved through VERSION_ALIASES.
 function layoutFrom(symbolsKey: string, version: string = symbolsKey): RisaLayout {
   const s = RISA_SYMBOLS[symbolsKey];
   return {
@@ -47,7 +47,7 @@ export function resolveRisaLayout(version: string | null): RisaLayout | null {
   return null;
 }
 
-/** Every risa version the reader supports — a committed symbol snapshot or an alias to one. */
+/** Every risa version the reader supports - a committed symbol snapshot or an alias to one. */
 export function supportedRisaVersions(): string[] {
   return [...Object.keys(RISA_SYMBOLS), ...Object.keys(VERSION_ALIASES)];
 }
