@@ -1,0 +1,165 @@
+# The pack built and tested on every pack platform (tools/fetch-sdk.sh, then tools/ci.sh) against the RetroPlug SDK
+# sdk.json pins and the Mesen release mesen.json pins; the linux-x64 leg holds the goldens exact. Reading RetroPlug's
+# build artifacts (the SDK) takes a token, this run's own by default, or RETROPLUG_SDK_TOKEN (a read-only token for
+# tommitytom/RetroPlug) if one is set.
+#
+# The release job gathers the linux-x64 leg's .rppack and the release notes on every run (the release-files artifact),
+# so the gathering is proven before a tag; on a v<version> tag, which every leg checks against pack.json's version, it
+# creates the GitHub release from them. One archive serves every platform: the pack is TypeScript only.
+name: ci
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pack:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The runners RetroPlug's build.yml builds each platform's SDK (and its retroplug-cli) on.
+          - { platform: linux-x64, runner: ubuntu-24.04 }
+          - { platform: linux-arm64, runner: ubuntu-24.04-arm }
+          - { platform: macos-universal, runner: macos-15 }
+          - { platform: windows-x64, runner: windows-2025-vs2026 }
+    runs-on: ${{ matrix.runner }}
+    env:
+      GH_TOKEN: ${{ secrets.RETROPLUG_SDK_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Check the tag against the pack's version
+        shell: bash
+        run: |
+          version="$(node -p 'require("./pack.json").version')"
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v$version" ]; then
+            echo "::error::the tag ${GITHUB_REF_NAME} is not v$version (pack.json's version)"
+            exit 1
+          fi
+          echo "pack version $version (ref ${GITHUB_REF})"
+
+      - name: Install build tools (Linux; libasound and libffi for the CLI)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq --no-install-recommends cmake ninja-build libasound2t64 libffi8
+
+      - name: Install build tools (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      # The goldens are exact bytes on linux-x64-gnu13, the target RetroPlug's SDK CLI is built for: on this leg every
+      # case must match them, rather than only agree with itself.
+      - name: Hold the goldens exact (Linux x64)
+        if: matrix.platform == 'linux-x64'
+        run: |
+          echo "RP_PARITY_REQUIRE_TARGET=1" >> "$GITHUB_ENV"
+          echo "RP_RENDER_GOLDEN_REQUIRE_TARGET=1" >> "$GITHUB_ENV"
+          echo "RP_KIT_GOLDEN_REQUIRE_TARGET=1" >> "$GITHUB_ENV"
+
+      - name: Fetch the pinned SDK
+        shell: bash
+        run: tools/fetch-sdk.sh .retroplug-sdk ${{ matrix.platform }}
+
+      - name: Build and test
+        if: runner.os != 'Windows'
+        run: tools/ci.sh .retroplug-sdk build-ci
+
+      - name: Build and test (in the MSVC environment)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -prerelease -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSINSTALL=%%i"
+          call "%VSINSTALL%\VC\Auxiliary\Build\vcvars64.bat" >nul || exit /b 1
+          set "PATH=%VSINSTALL%\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;%VSINSTALL%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
+          "%ProgramFiles%\Git\bin\bash.exe" tools/ci.sh .retroplug-sdk build-ci
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: risa-pack-${{ matrix.platform }}
+          path: build-ci/packs/*.rppack
+          if-no-files-found: error
+
+  # On every run it gathers the release's file and notes (the release-files artifact); on a v* tag it creates the
+  # release from them. It holds no secret; its token is this run's own.
+  release:
+    needs: pack
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: risa-pack-linux-x64
+          path: pack-in
+
+      - name: Gather the file and write the notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version pack.json)"
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v$version" ]; then
+            echo "::error::the tag ${GITHUB_REF_NAME} is not v$version (pack.json's version)"
+            exit 1
+          fi
+          [ "$(find pack-in -name '*.rppack' | wc -l)" = 1 ] || { echo "::error::expected one .rppack" >&2; exit 1; }
+          mkdir out
+          cp "pack-in/risa-$version.rppack" out/
+          api="$(unzip -p "out/risa-$version.rppack" pack.json | jq -r .apiLevel)"
+          sdk="$(jq -r .commit sdk.json)"
+          mesen="$(jq -r .version mesen.json)"
+          {
+            echo "risa $version: the risa pack for RetroPlug (NES, MMC5)."
+            echo
+            echo "- Licence: MIT. Its save codec, ROM layout and RAM symbols are ported from risa's own tools and"
+            echo "  source, and are used with the permission of risa's author."
+            echo "- \`risa-$version.rppack\` is TypeScript only (one archive for every platform), RetroPlug API"
+            echo "  level $api, built against the RetroPlug SDK at commit \`$sdk\` and tested on Mesen $mesen on"
+            echo "  all four platforms (its public set; the cases that need risa's own files run by hand). It needs"
+            echo "  the Mesen pack: \`retroplug-cli pack install risa\` installs both, and RetroPlug offers it when"
+            echo "  a risa ROM is opened."
+            echo "- risa itself is not included (no ROM, save, kit, font or theme of risa's): get it from"
+            echo "  risa's own releases."
+            echo "- RetroPlug's pack support is in RetroPlug's development branch and not in a RetroPlug release yet."
+            echo
+            echo "SHA-256:"
+            echo
+            echo '```'
+            (cd out && sha256sum -- *)
+            echo '```'
+          } > notes.md
+          cat notes.md
+
+      - name: Create the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          version="$(jq -r .version pack.json)"
+          gh release create "v$version" out/* --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "risa $version" --notes-file notes.md
+
+      - name: Keep the files
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-files
+          path: |
+            out/
+            notes.md
+          if-no-files-found: error
