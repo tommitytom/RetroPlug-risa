@@ -56,8 +56,8 @@ against each run's SDK and the Mesen that run builds.
 groups, in `baseline/`; the render baseline and the kit parity, in `golden/`). They import only the SDK
 (`retroplug-cli`, `pack:risa/*`) and their flat siblings, and run from this repo's root. Without a resources tree the
 cases that need one skip, and `tools/ci.sh` allows each such file exactly its count (`CLI_SKIPS`, `PARITY_SKIPS`), so
-CI runs the public set and any other skip fails. The full run hands the tree over and allows no skip; it is a Linux
-run (`tools/ci.sh` hands the CLI the tree's path as the shell spells it, which a Windows CLI cannot read):
+CI runs the public set and any other skip fails, and each run must report every `*.test.ts` file of its folder. The
+full run hands the tree over and allows no skip; it is a Linux run (`tools/ci.sh` hands the CLI the tree's path as the shell spells it, which a Windows CLI cannot read):
 
     RISA_RESOURCES=<dir> tools/ci.sh .retroplug-sdk build-ci-full
 

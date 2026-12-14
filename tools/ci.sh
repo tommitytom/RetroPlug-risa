@@ -144,12 +144,27 @@ for want in mesen "$id"; do
 	echo "$list" | tr -d ' \n' | grep -Eq "\"id\":\"$want\"[^}]*\"status\":\"loaded\"" ||
 		fail "pack list does not show $want as loaded: $list"
 done
-clirun test test/cli --out "$build/cli-test" --fail-on-skip ${allow[@]+"${allow[@]}"} ${res[@]+"${res[@]}"} ||
-	fail "the CLI tests"
+# counted <log> <dir> <skips>: the run's PASS line names every *.test.ts file of <dir>, counted from the tree now (so a
+# file the runner stopped discovering fails, and a new test needs no edit here), with the skip budget's total when a
+# budget applies (the public run) and nothing after "ok" otherwise (the full run).
+counted() {
+	local n want k=0 a
+	n="$(find "$here/$2" -maxdepth 1 -name '*.test.ts' | wc -l | tr -d ' ')"
+	want="PASS: $n/$n test file(s) ok"
+	for a in ${3:-}; do k=$((k + ${a#*=})); done
+	if [ -n "${3:-}" ]; then want="$want, $k case(s) skipped"; fi
+	tr -d '\r' <"$1" | grep -Fxq "$want" ||
+		fail "$2's run did not report \"$want\" (a test file not discovered, or one skipping off its budget)"
+}
+clirun test test/cli --out "$build/cli-test" --fail-on-skip ${allow[@]+"${allow[@]}"} ${res[@]+"${res[@]}"} 2>&1 |
+	tee "$build/cli-test.log" || fail "the CLI tests"
+counted "$build/cli-test.log" test/cli "${allow[@]+$CLI_SKIPS}"
 # The goldens hash exact output, so their cores power on in a fixed state: the CLI hands every file its parent's
 # environment, so the variable is set for this whole invocation.
 RETROPLUG_DETERMINISTIC=1 clirun test test/parity --out "$build/parity-test" --fail-on-skip \
-	${pallow[@]+"${pallow[@]}"} ${res[@]+"${res[@]}"} || fail "the goldens (test/parity)"
+	${pallow[@]+"${pallow[@]}"} ${res[@]+"${res[@]}"} 2>&1 | tee "$build/parity-test.log" ||
+	fail "the goldens (test/parity)"
+counted "$build/parity-test.log" test/parity "${pallow[@]+$PARITY_SKIPS}"
 
 # Last, so the archive holds what was tested.
 cmake "-DDIR=$pack" "-DOUT=$build/packs/$id-$version.rppack" -P "$sdk/cmake/pack-archive.cmake" || fail "the archive"
