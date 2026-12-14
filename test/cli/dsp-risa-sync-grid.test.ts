@@ -4,9 +4,9 @@
 // every beat. Detecting those onsets and checking their spacing proves the whole chain end to end -
 // role, FIFO, receive path, sequencer - in a way an RMS check can't.
 //
-// This is the headless twin of the real-Reaper `reaper:risa-sync` leg, which renders the SAME song
-// through an actual DAW transport and pairs each onset to a ReaSynth click. Needs the released 2.3.0 ROM of the
-// resources tree (run with `-- --resources <dir>`); skips, counted, without it.
+// RetroPlug's real-Reaper `reaper:risa-sync` leg, which rendered the SAME song through an actual DAW transport and
+// paired each onset to a ReaSynth click, was its DAW twin until the pack moved here. Needs the released 2.3.0 ROM of
+// the resources tree (run with `-- --resources <dir>`); skips, counted, without it.
 // Moved from packages/retroplug/test-native/dsp-risa-sync-grid.test.ts (part 6d-1).
 import { test, expect, bootSession, DirectGraph } from "retroplug-cli";
 import { releasedRom, stage } from "./rig.js";

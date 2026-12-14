@@ -1,6 +1,6 @@
-// `retroplug-cli risa-rom` - inspect, extract and edit the static assets (DPCM sample kits, themes, fonts)
-// inside a risa (NES/MMC5) `.nes` ROM, headlessly. The risa twin of ./lsdj-rom.ts, backed by the pure-TS
-// packages/risa's rom module; this is just the CLI surface (arg parsing + file I/O + WAV/JSON output). Kit compile
+// `retroplug-cli risa-rom`: inspect, extract and edit the static assets (DPCM sample kits, themes, fonts)
+// inside a risa (NES/MMC5) `.nes` ROM, headlessly. The risa twin of RetroPlug's lsdj-rom tool, backed by this pack's
+// pure-TS rom module (ts/rom/); this is just the CLI surface (arg parsing + file I/O + WAV/JSON output). Kit compile
 // is the TypeScript kit compiler (host.kits.compile with risa's format); sample splicing
 // re-packs existing DPCM + a freshly-compiled slot via assembleKitBank (byte-identical to a whole-kit recompile).
 //

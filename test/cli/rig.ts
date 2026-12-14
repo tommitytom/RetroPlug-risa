@@ -25,7 +25,8 @@ export function resourcesDir(): string | null {
 }
 
 /** `<resources>/<rel>`'s bytes. A skip, counted, when the run names no resources tree or the file is not in it: the CLI
- *  tier and the cart's CI allow each such file its count (--allow-skip), and a full run allows none. */
+ *  tools/ci.sh allows each such file its count (--allow-skip, CLI_SKIPS), and a full run (RISA_RESOURCES) allows
+ *  none. */
 export function resource(s: Session, rel: string): Uint8Array {
   const dir = resourcesDir();
   if (dir == null) skip(`${rel}: the resources tree holds it, and no --resources names one`);

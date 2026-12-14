@@ -5,8 +5,8 @@
 // tempo is irrelevant - the host's F8 stream is what advances it - which is the point: if the hits stay
 // on the DAW's beat grid, the sync is locked.
 //
-// Shared by the grid and locate tests here. RetroPlug keeps its own copy of this builder for the real-Reaper author
-// (test-native/risaSyncSong.ts) until the pack's move is done; the two are the same song.
+// Shared by the grid and locate tests here. RetroPlug's real-Reaper risa-sync leg rendered the same song through a DAW
+// until the pack moved to this repo.
 import { app } from "./rig.js";
 
 const { initWorkingDefaults, makeEmptySave } = await app();
