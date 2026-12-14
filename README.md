@@ -52,7 +52,7 @@ against each run's SDK and the Mesen that run builds.
 
 ## The tests
 
-`test/cli` holds the CLI tests (42 files), `test/parity` the goldens (4: the `risa` and `blocks-tiny-risa` sync parity
+`test/cli` holds the CLI tests (43 files), `test/parity` the goldens (4: the `risa` and `blocks-tiny-risa` sync parity
 groups, in `baseline/`; the render baseline and the kit parity, in `golden/`). They import only the SDK
 (`retroplug-cli`, `pack:risa/*`) and their flat siblings, and run from this repo's root. Without a resources tree the
 cases that need one skip, and `tools/ci.sh` allows each such file exactly its count (`CLI_SKIPS`, `PARITY_SKIPS`), so
