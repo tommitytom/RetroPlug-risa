@@ -1,7 +1,6 @@
 // The pure risa host-sync PPQ→locate math (ts/risaSync.ts), against the mapping risa's protocol doc
 // specifies: absoluteClock = floor(ppq*24), phrase = 96 clocks (4 quarters), 16 chain rows per song row,
 // and tickOffset = the exact position on the fixed six-clocks-per-row grid within the phrase.
-// Moved from packages/risa/ts/test/sync-locate.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 

@@ -2,7 +2,6 @@
 // than the synthetic saves allow - those are mostly legacy-layout, whose load-to-working declines, so the real .srm
 // songs are the only multi-song risa sample we have. It never boots a ROM: it reads the three demo batteries of the
 // resources tree (`-- --resources <dir>`) and skips, counted, without them.
-// Moved from packages/retroplug/test-native/risa-working-dirty.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, resource } from "./rig.js";
 

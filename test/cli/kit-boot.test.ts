@@ -2,7 +2,6 @@
 // image via setKit (bank + mirror) and the patched ROM boots; and the risa-assets kit override links a pre-built .rkit
 // at construct and boots. The compile and its round trip on synthetic images are kit-format.test.ts's and
 // assets-role.test.ts's. Skips, counted, when the resources tree (`-- --resources <dir>`) holds no released ROM.
-// Moved from packages/retroplug/test-native/risa-kit.test.ts (part 6d-1), where the ROM was the snapshot's local build.
 import { test, expect, bootSession, DirectGraph, encodeWav, keepAlive } from "retroplug-cli";
 import { app, releasedRom, stage } from "./rig.js";
 

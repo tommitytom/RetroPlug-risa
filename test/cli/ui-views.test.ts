@@ -1,6 +1,5 @@
-// risa's debug overlay over a fake host (docs/modular-graph-phase-f4c-design section 8.7): the lines the old overlay
-// drew, asserted over a synthetic RAM image; no display, no emulator.
-// Moved from packages/risa/ts/test/ui-views.test.ts (part 6d-1).
+// risa's debug overlay over a fake host: the lines the overlay draws, asserted over a synthetic RAM image; no display,
+// no emulator.
 import { test, expect } from "retroplug-cli";
 import { app, viewsHalf } from "./rig.js";
 

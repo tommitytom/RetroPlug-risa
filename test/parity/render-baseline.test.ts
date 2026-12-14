@@ -4,9 +4,8 @@
 // renders that agree where the hashes are not compared. It also holds that a fixed-length split render writes the same
 // pins at every pull size (`--pull-ms`).
 //
-// Moved from RetroPlug's test-native/risa-render-baseline.test.ts and risa-render-cases.ts (part 6d-1), the golden
-// unchanged: the ROM and the batteries come from the resources tree (`-- --resources <dir>`), so the two cases that
-// render skip without it, and the baseline is held only on a run with the tree and no skip allowed. The first case, the
+// The ROM and the batteries come from the resources tree (`-- --resources <dir>`), so the two cases that render skip
+// without it, and the baseline is held only on a run with the tree and no skip allowed. The first case, the
 // matrix, runs everywhere. RP_RENDER_GOLDEN_UPDATE=1 re-records the golden, refused anywhere but the target;
 // RP_RENDER_GOLDEN_REQUIRE_TARGET=1 refuses a host that is not the target. Every render child gets
 // RETROPLUG_DETERMINISTIC=1, so the file holds whatever folder runs it.
@@ -43,7 +42,7 @@ interface CaseSpec {
 }
 
 // The resources tree's file names are its own; the case names stay neutral (no song's name is tracked here).
-const HFF_SONG = "roms/risa/ecoli_soul.srm"; // a song whose last track HFFs (59 s at PAL)
+const HFF_SONG = "roms/risa/ecoli_soul.srm"; // a demo battery whose song stops (59 s at PAL)
 const SPLIT_SONG = "roms/risa/fixtures/v2_blumarbl.bin"; // the split renders' battery
 
 const CASES: CaseSpec[] = [

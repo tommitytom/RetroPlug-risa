@@ -1,6 +1,6 @@
 // Synthetic risa batteries, written with the pack's own codec (pack:risa/app): no byte of them is risa's. They stand in
-// for the real saves RetroPlug's tests once embedded, which now live only in the local resources tree, for the oracle
-// cases: a current (v2 at 0x8000) catalog whose working song is linked to slot 0 and edited since, a legacy (v1 at
+// for the real saves, which live only in the local resources tree, for the oracle cases: a current (v2 at 0x8000)
+// catalog whose working song is linked to slot 0 and edited since, a legacy (v1 at
 // 0x6000) catalog of five songs, a one-song legacy catalog, a lone record, and the 65 KB .srm container a cart's
 // battery file is. Each record is at the version the real save's were (3 for the legacy five, 5 for the others), so the
 // codec's version-gated decode and its instrument migrations run on them. The names are invented.

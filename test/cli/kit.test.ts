@@ -1,9 +1,8 @@
-// risa DPCM kit ROM support (M5, read/pack/mirror side): pure-TS tests. The 8 KB banks are produced
+// risa DPCM kit ROM support (read/pack/mirror side): pure-TS tests. The 8 KB banks are produced
 // by the kit compile (see ./kit-format.test.ts); here we verify the TS reader (bankToModel), the metadata-
 // mirror locate + dual-write (setKit), and the DMC decoder. Uses the synthetic risaRomFull() fixture,
 // which carries one populated kit ("TEST"/"KIK") + a KIT_META mirror at 0x30000 (past both hint offsets,
 // so the bounded scan is exercised).
-// Moved from packages/risa/ts/test/kit.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { risaRomFull } from "./fixtures.js";

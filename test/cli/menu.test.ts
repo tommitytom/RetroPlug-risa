@@ -1,8 +1,8 @@
-// The risa instance submenu (M2 UI): gated on the `risa` role the ROM provider attaches to a risa cart, listing the
+// The risa instance submenu: gated on the `risa` role the ROM provider attaches to a risa cart, listing the
 // RSAV catalog's songs with Delete + reorder rows, its Themes / Fonts / Kits asset rows, and the working-song row with
 // its Load guard. Driven on the SDK's menu model over a booted synthetic image (./fixtures.js, with an idle loop) and a
 // synthetic battery staged beside it (./saves.js), each row run as the menu runs it, the battery read back off the
-// core. Moved from packages/retroplug/test/menu/risa.test.ts (part 6d-1).
+// core.
 import { test, expect, bootSession, menuModel, type MenuNode } from "retroplug-cli";
 import { app, bootedImage, stage } from "./rig.js";
 import { plainNes, risaRomBoot, risaRomFull, withBootLoop } from "./fixtures.js";

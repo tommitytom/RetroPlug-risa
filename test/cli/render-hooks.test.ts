@@ -2,8 +2,6 @@
 // engine or a WAV. risa presses SELECT+START with two discarded prep chunks, reads its own sequencer flag for the end
 // of a song, and says what it cannot do when the ROM predates a runtime layout. The last case is the one refusal that
 // needs the whole tool: a song the cart cannot promote stops `render` before any boot.
-// Moved from packages/risa/ts/test/renderHooks.test.ts and
-// packages/retroplug/test/render/render-classify-risa.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, cli, stage } from "./rig.js";
 import { risaRomBoot } from "./fixtures.js";

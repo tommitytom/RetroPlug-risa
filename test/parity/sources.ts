@@ -4,8 +4,8 @@
 // product rounded once is exactly binary32 multiplication (the double product of two floats is exact), and a double
 // difference of two floats rounded once is binary32 subtraction, so each fround below is one float operation.
 //
-// Moved from RetroPlug's test-native/kit/sources.ts (part 6d-1), reduced to what the kit parity uses (the signals, the
-// float WAV writer and the bank hash): RetroPlug's kit-baseline holds each source to its recorded hash.
+// Reduced to what the kit parity uses (the signals, the float WAV writer and the bank hash); the kit baseline holds
+// each source to its recorded hash.
 
 /** The source signals the baseline's matrix uses. */
 export type Signal = "sine440" | "sine1200" | "quiet" | "chirp" | "noise" | "silence" | "short";

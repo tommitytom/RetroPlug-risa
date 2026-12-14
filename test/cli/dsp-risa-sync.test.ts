@@ -7,7 +7,7 @@
 // running, role absent) is SILENT while the positive case sings. A 4-byte arm would land here as silence
 // too - 2.3.0 rejects it - which is what makes this a real protocol check rather than a smoke test.
 // Needs the released 2.3.0 ROM and a demo battery of the resources tree (run with `-- --resources <dir>`); each case
-// skips, counted, without them. Moved from packages/retroplug/test-native/dsp-risa-sync.test.ts (part 6d-1).
+// skips, counted, without them.
 import { test, expect, bootSession, DirectGraph } from "retroplug-cli";
 import { app, releasedRom, resource, stage } from "./rig.js";
 

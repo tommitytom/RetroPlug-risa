@@ -4,8 +4,6 @@
 // versions and lengths are read from the goldens there (risa's own analyzer and parser output), or derived from the
 // input's own listing, so this file states none of risa's data. The structure these cases hold on a synthetic save is
 // held in the public files beside it (sav, record, working, song-ops).
-// Moved from packages/risa/ts/test/{sav,record,working,songOps}.test.ts and
-// packages/retroplug/test/hosts/battery-listing-risa.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, oracleFile, oracleJson } from "./rig.js";
 
@@ -148,7 +146,7 @@ test("writeWorking upgrades a pre-v7 pulse/noise instrument envelope in place (v
   const rec = decodeRecord(v5Record());
   const w = writeWorking(rec);
 
-  // Instrument 0 is a pulse in this song; its v5 [vol,env] pack is re-encoded to the v7 A/D/R form.
+  // A pulse instrument's v5 [vol,env] pack is re-encoded to the v7 A/D/R form.
   const src = rec.instruments[0]!;
   const vol = src[1] & 0x0f;
   const env = src[2] & 0x0f;

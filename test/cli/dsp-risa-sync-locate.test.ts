@@ -10,7 +10,7 @@
 // before `setPpq`: play, stop, rewind to the start, play again. Resuming from where you paused (ppq keeps
 // advancing) was already covered; rewinding was not.
 // Needs the released 2.3.0 ROM of the resources tree (run with `-- --resources <dir>`); each case skips, counted,
-// without it. Moved from packages/retroplug/test-native/dsp-risa-sync-locate.test.ts (part 6d-1).
+// without it.
 import { test, expect, bootSession, DirectGraph } from "retroplug-cli";
 import { app, releasedRom, stage } from "./rig.js";
 import { buildRisaMetronomeSav } from "./risaSyncSong.js";

@@ -2,7 +2,6 @@
 // trackfix): risa's own battery predicate, its refusal of a wrong-console save in its words, and the checked subset
 // appended into risa's five-song catalog. What the menu composes from these (the notice, the pick list, the write
 // cycle) is the shell's; here are the answers it asks the catalog for.
-// Moved from packages/retroplug/test/menu/song-import-risa.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { legacyFive } from "./saves.js";

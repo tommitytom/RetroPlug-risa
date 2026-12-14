@@ -3,7 +3,6 @@
 // constructed and rendered for one block, which must give a frame. The same verbs' file-level cases, on a synthetic
 // image, are rom-tool.test.ts's. Skips, counted, when the resources tree (`-- --resources <dir>`) holds no released
 // ROM.
-// Moved from packages/retroplug/test-native/risa-rom-cli.test.ts (part 6d-1), where the ROM was the snapshot's build.
 import { test, expect, bootSession, encodeWav } from "retroplug-cli";
 import { app, cli, releasedRom, stage } from "./rig.js";
 

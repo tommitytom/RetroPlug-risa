@@ -1,8 +1,7 @@
-// M1 native smoke: prove the risa catalog reader works on bytes that came through RetroPlug's REAL
+// Native smoke: prove the risa catalog reader works on bytes that came through RetroPlug's REAL
 // readSram seam (not just a fixture file). Boot the released 2.2.1 PAL ROM with a risa-written v2 battery that carries
 // a known song, read the live 64 KB WRAM back, and list it. Skips, counted, when the resources tree
 // (`-- --resources <dir>`) holds no released ROM or risa-written battery.
-// Moved from packages/retroplug/test-native/risa-songs.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, oracleFile, oracleJson, releasedRom, stage } from "./rig.js";
 

@@ -2,8 +2,7 @@
 // tool is a non-zero exit with its message on stderr), against a staged synthetic full-size image (./fixtures.js: a
 // theme table, four CHR font banks and one base kit, with an idle loop). Every file-level assertion is the old case's;
 // the two cases that booted the result construct it and render a block (the synthetic PRG runs nothing: the real boot
-// of a patched release is rom-tool-release.test.ts). Moved from packages/retroplug/test-native/risa-rom-cli.test.ts
-// (part 6d-1).
+// of a patched release is rom-tool-release.test.ts).
 import { test, expect, bootSession, encodeWav } from "retroplug-cli";
 import { app, cli, stage } from "./rig.js";
 import { risaRomFull, withBootLoop } from "./fixtures.js";

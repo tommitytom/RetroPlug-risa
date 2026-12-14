@@ -6,7 +6,6 @@
 // holds the two banks equal on every host, then holds the bank to its record (its size everywhere, its hash on
 // `linux-x64-gnu13`). RP_KIT_GOLDEN_REQUIRE_TARGET=1 refuses a host that is not the target. The sources are
 // synthesised, as RetroPlug's kit-compile's are, so it needs no resources tree.
-// Moved from RetroPlug's test-native/risa-kit-parity.test.ts (part 6d-1), the golden's two rows unchanged.
 import { test, expect, bootSession, keepAlive } from "retroplug-cli";
 import { fnv1a64Hex, floatWav, signalSamples } from "./sources.js";
 import { envVar } from "./run.js";

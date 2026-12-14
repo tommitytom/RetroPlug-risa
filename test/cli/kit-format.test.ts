@@ -2,7 +2,6 @@
 // registers the format (its app half's `kitFormats`), the driver dispatches `compileKitFormat("risa", spec)` to it, and
 // the pack's compiler is the shared DMC composition the kit goldens hold (test/parity/kit-parity.test.ts holds the
 // registration to the kit-edges bytes on the real engine).
-// Moved from packages/retroplug/test/kit/kit-formats-risa.test.ts and test-native/risa-kit.test.ts (part 6d-1).
 import { test, expect, bootSession, keepAlive, type OfflineRunRequest, type OfflineRunResult } from "retroplug-cli";
 import { app } from "./rig.js";
 

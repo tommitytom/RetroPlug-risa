@@ -1,5 +1,5 @@
 // The `risa-assets` feature role: a per-system, NON-DESTRUCTIVE list of risa ROM asset overrides
-// (replaced themes / fonts) - the risa twin of ./lsdjAssetsRole.ts. It carries NO DSP behaviour: the base
+// (replaced themes / fonts). It carries NO DSP behaviour: the base
 // `.nes` on disk is never touched; the overrides are folded into the base ROM in memory at CONSTRUCT time
 // (the onConstruct hook), so `effective ROM = base ROM + overrides`, rebuilt on every load. The override
 // manifest is the persisted source of truth (it round-trips through the project's role config). THEMES are

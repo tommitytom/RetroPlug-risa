@@ -59,7 +59,9 @@ const out = {};
 for (const name of WANT) {
   if (!(name in pal)) throw new Error(`symbol ${name} not in risa-pal.lbl (build risa first)`);
   if (ntsc && ntsc[name] !== pal[name]) {
-    throw new Error(`symbol ${name} differs PAL(${pal[name]}) vs NTSC(${ntsc[name]}) - region-specific layout, revisit`);
+    throw new Error(
+      `symbol ${name} differs PAL(${pal[name]}) vs NTSC(${ntsc[name]}) - region-specific layout, revisit`,
+    );
   }
   out[name] = pal[name];
 }

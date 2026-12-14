@@ -2,7 +2,6 @@
 // (the one the overlay strip draws) reads the system's work RAM and its ROM and names the version it identifies, as the
 // strip shows it. The readout's lines over synthetic RAM and the toggle are ui-views.test.ts's. Skips, counted, when
 // the resources tree (`-- --resources <dir>`) holds no released ROM.
-// Moved from packages/retroplug/test-ui/risa-overlay.test.ts's readout half (part 6d-1).
 import { test, expect, bootSession, MemoryRegion } from "retroplug-cli";
 import { app, releasedRom, stage, viewsHalf } from "./rig.js";
 

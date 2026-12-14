@@ -1,7 +1,6 @@
-// risa ROM detection (M2 UI plumbing): the iNES-header fingerprint + the provider that attaches the
+// risa ROM detection: the iNES-header fingerprint + the provider that attaches the
 // `risa` marker role. Pure-TS (no core) for the detector and the provider itself; the roles the rest of the app adds
 // (the N8 MIDI role beside them) and the roles a booted system holds are read off a real session.
-// Moved from packages/retroplug/test/risa/detect.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, stage } from "./rig.js";
 import { plainNes, risaRomBoot } from "./fixtures.js";

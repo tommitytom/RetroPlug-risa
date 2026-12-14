@@ -4,7 +4,6 @@
 // (used/count in sync), prove the working song (banks 0-3) stays byte-identical across catalog edits (incl.
 // addSongRecordToSav's blank-catalog init), run a SEQUENTIAL chain, and cover normalizeSaveContainer preservation +
 // malformed-input + empty/single edges. On the synthetic batteries of ./saves.ts.
-// Moved from packages/risa/ts/test/songOps-safety.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { currentOne, legacyFive, legacyOne } from "./saves.js";

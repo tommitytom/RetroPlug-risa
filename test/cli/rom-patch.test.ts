@@ -1,6 +1,6 @@
 // risa's half of the ROM bake (RetroPlug's menu/rom-patch.test.ts holds the shell's, built once off the AssetMenuSpec):
 // risa gets the same two whole-ROM rows, and patching bakes an inline theme override into the .nes, read back off the
-// new bytes on disk. Moved from packages/retroplug/test/menu/rom-patch-risa.test.ts (part 6d-1), on a booted synthetic
+// new bytes on disk, on a booted synthetic
 // image (./fixtures.js, with an idle loop) and the SDK's menu model.
 import { test, expect, bootSession, menuModel, type MenuNode } from "retroplug-cli";
 import { app, stage } from "./rig.js";

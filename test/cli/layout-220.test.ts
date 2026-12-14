@@ -5,7 +5,6 @@
 // decode and advance. If a future risa build DID move these, this fails and the alias must be revisited.
 // (This is what makes song-length auto-detect work for 2.2.0 carts - see render.ts buildPlayingProbe.)
 // Skips, counted, when the resources tree (`-- --resources <dir>`) holds no 2.2.0 ROM or demo battery.
-// Moved from packages/retroplug/test-native/risa-220-layout.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, releasedRom, resource, stage } from "./rig.js";
 

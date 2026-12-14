@@ -1,8 +1,7 @@
-// risa ROM asset view/patch layer (M3), pure byte-level tests. Mirrors packages/lsdj/ts/test/rom.test.ts: read the
+// risa ROM asset view/patch layer, pure byte-level tests: read the
 // themes/fonts, prove setTheme/setChrFontSlot splice ONLY the intended bytes (byte-diff), and round-trip
 // the .rit / .chr / planar-tile codecs. Uses a full synthetic risa ROM (theme table + CHR) so no emulator
 // or real ROM is needed.
-// Moved from packages/risa/ts/test/rom.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { risaRomFull, risaRom } from "./fixtures.js";

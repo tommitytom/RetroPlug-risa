@@ -1,7 +1,6 @@
 // risa runtime reader: pure unit tests (field mapping, accessor semantics, sentinels, version resolve,
 // ROM version scan). The end-to-end proof that the generated addresses match real risa is the gated
 // ./layout-220.test.ts and ./layout-230.test.ts; here we exercise the decode logic over synthetic RAM.
-// Moved from packages/risa/ts/test/runtime.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 

@@ -4,8 +4,7 @@
 // region, then cold-boot from it (a fresh load of the ROM over the produced battery) and confirm the firmware kept the
 // working song (its name at bank-1 0x1E8C) and the catalog. Skips, counted, when the resources tree
 // (`-- --resources <dir>`) holds no released ROM or risa-written battery.
-// Moved from packages/retroplug/test-native/risa-load.test.ts (part 6d-1): the ROM is the released one, and the
-// cold boot is a remove plus a load over the produced battery where the old seam swapped the battery in place.
+// The ROM is the released one, and the cold boot is a remove plus a load over the produced battery.
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, oracleFile, oracleJson, releasedRom, stage } from "./rig.js";
 

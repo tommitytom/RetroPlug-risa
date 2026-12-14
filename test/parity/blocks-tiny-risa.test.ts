@@ -8,7 +8,6 @@
 // late, which goes unheard there) and caught in `fl` and `fl256`: the same blind spot as the NES cases of the
 // Mesen repo's blocks-tiny-nes. Needs risa's released ROM and its demo battery from the resources tree
 // (`-- --resources <dir>`), so these skip without it.
-// Moved from RetroPlug's test-native/parity/blocks-tiny-risa.test.ts (part 6d-1), its baseline unchanged.
 import { runGroup, type ParityCase } from "./group.js";
 import { Edges, TINY_SPLITS } from "./blocks-tiny.js";
 import { frames, risa, RISA_BOOT_MS, CART_ROMS, type Blocks } from "./scenes.js";

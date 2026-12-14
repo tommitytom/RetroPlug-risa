@@ -1,4 +1,4 @@
-// RisaRom - a pure-TS view/patcher over a risa (NES/MMC5) .nes image, mirroring ../../lsdj/rom/rom.ts.
+// RisaRom - a pure-TS view/patcher over a risa (NES/MMC5) .nes image.
 // A .nes is mostly opaque program code, so this reads the asset sections (themes / fonts) out of the raw
 // bytes and patches them IN PLACE, leaving everything else byte-identical. Construct with fromBytes (which
 // clones, so the caller's buffer is never mutated); after patching, hand bytes() to writeFileAtomic - or,

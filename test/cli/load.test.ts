@@ -1,7 +1,7 @@
 // risa load-to-working op: loadSongToWorkingInSav expands a saved song's payload into the working-song
 // region (WRAM banks 0-3) of a fresh battery, preserving the catalog (banks 4-7). Requires the current
 // (v2 @0x8000) layout; a legacy battery (catalog @0x6000 overlaps banks 0-3) or a bad slot returns null.
-// Moved from packages/risa/ts/test/load.test.ts (part 6d-1), on the synthetic batteries of ./saves.ts.
+// Run on the synthetic batteries of ./saves.ts.
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { currentOne, legacyFive, srm } from "./saves.js";

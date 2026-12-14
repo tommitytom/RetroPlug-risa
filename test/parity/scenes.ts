@@ -1,6 +1,5 @@
 // The scenes the risa parity groups share: how risa is brought up through the stores and made to sound, and the two
 // helpers (`frames`, `Blocks`) every group sizes its segments with.
-// Moved from RetroPlug's test-native/parity/cartScenes.ts and scenes.ts (part 6d-1).
 import type { Rig } from "./rig.js";
 import { resourcesDir } from "./resources.js";
 

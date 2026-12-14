@@ -1,11 +1,10 @@
-// M3 native proofs for the risa ROM-asset override path.
+// Native proofs for the risa ROM-asset override path.
 //
 // The NES core loading TS-supplied effective ROM bytes (spec.romBytes) over a nonexistent romPath runs in the Mesen
 // repo (packages/mesen/test/cli/rom-bytes).
 // End-to-end: patch a theme + a font into the released 2.2.1 PAL ROM in memory via RisaRom, construct from those
 // bytes, and confirm the patched image boots (and the on-disk .nes is never touched). Skips, counted, when the
 // resources tree (`-- --resources <dir>`) holds no released ROM.
-// Moved from packages/retroplug/test-native/risa-rom.test.ts (part 6d-1).
 import { test, expect, bootSession, DirectGraph } from "retroplug-cli";
 import { app, releasedRom, stage } from "./rig.js";
 

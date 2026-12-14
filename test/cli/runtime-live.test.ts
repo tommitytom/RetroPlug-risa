@@ -1,9 +1,8 @@
-// M4 native proof: the risa runtime reader against a REAL, playing Mesen core. Boot the released 2.2.1 PAL ROM with a
+// Native proof: the risa runtime reader against a REAL, playing Mesen core. Boot the released 2.2.1 PAL ROM with a
 // demo song, read the live internal-RAM snapshot through the per-block readRam seam, and decode it - asserting
 // the reader tracks the stopped->playing transition and reports sensible live tempo/position/screen. This
 // proves the generated symbol addresses match the real ROM (a synthetic-RAM unit test can't). Skips, counted, when the
 // resources tree (`-- --resources <dir>`) holds no released ROM or demo battery.
-// Moved from packages/retroplug/test-native/risa-runtime.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, releasedRom, resource, stage } from "./rig.js";
 

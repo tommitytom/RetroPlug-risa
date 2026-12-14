@@ -2,9 +2,7 @@
 // hold on its own fixtures. A session boots a synthetic risa image and gets Mesen's role, the N8's, then risa's (and
 // its sync role only when the ROM carries the host-sync marker), the pack's role set is the one its manifest names, its
 // sync node is placed as that role's node, and a stored risa-sync config the store keeps reaches the node as settings
-// it accepts. Moved from packages/retroplug/test/system-settings/registry-carts.test.ts, controller/
-// sync-latency-carts.test.ts, graph/build-graph-role-goldens-carts.test.ts and systems/store-graph-carts.test.ts
-// (part 6d-1). The images are the synthetic ones of ./fixtures.js (an idle loop, so Mesen boots them).
+// it accepts. The images are the synthetic ones of ./fixtures.js (an idle loop, so Mesen boots them).
 import { test, expect, bootSession, DirectGraph } from "retroplug-cli";
 import { app, protocolNodes, stage } from "./rig.js";
 import { risaRomBoot } from "./fixtures.js";

@@ -3,16 +3,14 @@
 // SELECT+START, makes it audible), the song length is auto-detected over the real core, a real song that ends is
 // trimmed to its HFF stop, and a carried role config (region) reaches the render's core. Skips, counted, when the
 // resources tree (`-- --resources <dir>`) holds no released ROM or battery; the long renders are the two last cases.
-// Moved from packages/retroplug/test-native/risa-render.test.ts, risa-render-hff.test.ts and
-// risa-render-region.test.ts (part 6d-1), which ran the render library in-process on the snapshot's local build; the
-// bytes users get are the render baseline's (test/parity/render-baseline.test.ts).
+// The bytes users get are the render baseline's (test/parity/render-baseline.test.ts).
 import { test, expect, bootSession } from "retroplug-cli";
 import { cli, oracleFile, oracleJson, releasedRom, resource, stage, wavSamples } from "./rig.js";
 
 const s = bootSession();
 
-// A real risa song whose last track HFFs at the end (~59 s): the only demo battery that stops rather than loops, so it
-// is the one that proves seq_mode -> STOPPED end-detection over the real core. Its detected PAL length on the released
+// A real song from the resources tree, a demo battery whose song stops rather than loops (~59 s), so it is the one
+// that proves seq_mode -> STOPPED end-detection over the real core. Its detected PAL length on the released
 // ROM is a measured value, pinned from both sides: the hff case MEASURES it, and the region case uses it as the PAL leg
 // of its ratio instead of rendering the same 59 s twice.
 const HFF_PAL_MS = 59000;
@@ -72,8 +70,9 @@ test("render auto-detects risa song length via seq_mode (HFF stop) over the real
   const res = lengthLine(run.out);
   console.log(`[risa-render] auto-detect: hff=${res.hff} lengthMs=${res.lengthMs} frames=${res.frames}`);
   expect(res.lengthMs !== undefined).toBe(true); // the auto-detect path engaged (a fixed render reports none)
-  // This song loops and never HFFs: the render ends at the cap, hff false, with everything kept (no trim). The length
-  // is the cap exactly only if the captured SELECT+START chunk is one 100 ms pull's worth, as the hooks case holds.
+  // This battery's song loops and never HFFs: the render ends at the cap, hff false, with everything kept (no trim).
+  // The length is the cap exactly only if the captured SELECT+START chunk is one 100 ms pull's worth, as the hooks
+  // case holds.
   expect(res.hff, "a song that never HFFs ends at the cap").toBe(false);
   expect(res.lengthMs, "the cap, untrimmed").toBe(3000);
   expect(res.frames > 0).toBe(true);

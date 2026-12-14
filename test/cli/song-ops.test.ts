@@ -1,8 +1,7 @@
-// risa catalog write ops (M2 codec core): structural + round-trip + error checks on the synthetic catalogs of
+// risa catalog write ops (the codec core): structural + round-trip + error checks on the synthetic catalogs of
 // ./saves.ts, the five-song legacy catalog and a lone record for add/replace. The four "(synthetic catalog)" cases
 // hold what the byte-identity cases of ./oracle.test.ts hold against risa's own tool, as far as a stand-in can: the
 // names the op lists and a re-parse of the edited catalog.
-// Moved from packages/risa/ts/test/songOps.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { FIVE, currentOne, extraRecord, legacyFive, songRecord, srm } from "./saves.js";

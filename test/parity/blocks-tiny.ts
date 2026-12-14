@@ -2,7 +2,6 @@
 // buffer at every automation and tempo point, so one buffer can arrive as blocks of 256, 33 or 1 frame, and an event's
 // frame is an offset inside the block it lands in. Only what blocks-tiny-risa.test.ts uses: the splits, the block
 // kinds and `Edges`, which place a transport point on a block edge.
-// Moved from RetroPlug's test-native/parity/blocks-tiny.ts (part 6d-1), as Mesen's test/parity/blocks-tiny.ts has it.
 import { cycle, even } from "./rig.js";
 import type { Blocks } from "./scenes.js";
 

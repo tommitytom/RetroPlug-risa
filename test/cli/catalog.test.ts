@@ -3,8 +3,6 @@
 // working-song readers, the cart's name marker, Save to catalog over the in-battery working song and the dirty rules
 // that guard it, and the lines a battery listing prints). The store's flows are RetroPlug's, on its fixture tracker
 // cart. Run on the synthetic batteries of ./saves.ts, at the record versions the real saves held.
-// Moved from packages/retroplug/test/tracker/risa-catalogs.test.ts, risa-working-song.test.ts and
-// hosts/battery-listing-risa.test.ts (part 6d-1).
 import { test, expect, bootSession, menuModel, type MenuNode } from "retroplug-cli";
 import { app, stage } from "./rig.js";
 import { plainNes, risaRomBoot, risaRomFull } from "./fixtures.js";

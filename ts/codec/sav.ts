@@ -1,4 +1,4 @@
-// Codec for the risa (NES/MMC5 tracker) battery save - the read side (M1: list songs).
+// Codec for the risa (NES/MMC5 tracker) battery save - the read side (list songs).
 // The battery is the raw 64 KB MMC5 WRAM image (8 x 8 KB banks at CPU $6000-$7FFF). Saved songs
 // live in an "RSAV" catalog: a 0x100-byte header (magic / version / count / used) followed by
 // tightly-packed variable-length song records. Unlike LSDj's fixed 32-slot table + alloc bitmap,
@@ -10,8 +10,7 @@
 //   - current (v2): region at 0x8000, 0x8000 bytes (WRAM banks 4-7). Live current-firmware batteries.
 //   - legacy  (v1): region at 0x6000, 0xA000 bytes (banks 3-7). Shipped demo .srm files use this.
 //
-// Ported from tools/rom_patcher/src/save_manager/{catalog.js,constants.js,record_codec.js}. Mirrors
-// the module shape of ../../lsdj/codec/sav.ts (listSongs is the risa analog of LSDj listProjects).
+// Ported from risa's tools/rom_patcher/src/save_manager/{catalog.js,constants.js,record_codec.js}.
 
 import { BANK_DATA, WRAM_BANK_SIZE, SAVE_MAGIC, SAVE_MAGIC_OFFSET, SONG_NAME_OFFSET, SONG_NAME_LEN, SAVE_CURRENT_ENTRY_OFFSET } from "./constants";
 import { readU16, writeU16, decodeName } from "./bytes";
@@ -76,7 +75,7 @@ export function workingSongName(rawSave: Uint8Array): string | null {
  *
  *  'unsaved' is the raw LINK state, nothing more. It is NOT the test for "is there work to lose" - a linked
  *  song can hold an hour of edits, and an unlinked one can be byte-identical to a slot. That question is
- *  ../../risaSongOps workingSongDirty, which compares content; this is a cheap header read. */
+ *  risaSongOps's workingSongDirty, which compares content; this is a cheap header read. */
 export function workingSongInfo(rawSave: Uint8Array): { name: string; unsaved: boolean } | null {
   let save: Uint8Array;
   try {
@@ -210,7 +209,7 @@ export function listSongs(rawSave: Uint8Array): RisaSongInfo[] {
 // tools/rom_patcher save_manager/catalog.js {writeRecord,deleteRecord,moveRecord,makeEmptySave}.
 // All mutate a normalized 64 KB image in place for a given layout; the record chain stays tightly
 // packed (record[i+1] starts where record[i] ends) and the header count/used stay in sync. The
-// higher-level, container-aware, clone-and-return wrappers live in ../../risaSongOps.ts.
+// higher-level, container-aware, clone-and-return wrappers live in ts/risaSongOps.ts.
 // ---------------------------------------------------------------------------
 
 /** The raw bytes of each record in `layout`'s catalog, in walk order. */

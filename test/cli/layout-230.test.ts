@@ -8,7 +8,6 @@
 // 2.3.0 shares nothing with 2.2.1 - cc65 moved every variable the reader tracks - so it needs its own
 // snapshot rather than a VERSION_ALIASES entry (contrast layout-220, which proves an alias).
 // Skips, counted, when the resources tree (`-- --resources <dir>`) holds no 2.3.0 ROM or demo battery.
-// Moved from packages/retroplug/test-native/risa-230-layout.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, releasedRom, resource, stage } from "./rig.js";
 

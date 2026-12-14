@@ -2,8 +2,7 @@
 // at construct. Proven through the session's own store (setRoleConfig + reset, the path the menu takes) and the image
 // the core then booted: the base .nes on disk is never written, and the booted PRG + CHR carry the fold. Byte-level
 // correctness of the patch is rom.test.ts. The images are staged synthetic ones (./fixtures.js, with an idle loop).
-// Moved from packages/retroplug/test/systems/risa-assets.test.ts (part 6d-1), where a mock backend's last boot was
-// read; here the booted image is read back from the core.
+// The booted image is read back from the core.
 import { test, expect, bootSession } from "retroplug-cli";
 import { app, bootedImage, stage } from "./rig.js";
 import { risaRomFull, withBootLoop } from "./fixtures.js";

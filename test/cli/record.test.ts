@@ -1,7 +1,6 @@
 // risa song-payload record codec: the length checks on a synthetic record, and the encode/decode round trip at every
 // record version the codec reads. The cases that compare a decoded record with risa's own parser output, and its
 // byte-identical re-encode of risa's own records, are ./oracle.test.ts.
-// Moved from packages/risa/ts/test/record.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { extraRecord, songRecord } from "./saves.js";

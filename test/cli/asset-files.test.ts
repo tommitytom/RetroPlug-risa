@@ -3,8 +3,7 @@
 // read -> validate -> build-override -> persist path on trackfix's patches; these cases pin what is risa's: what bytes
 // land on disk, what override is recorded, and - as much as anything - what happens on the malformed inputs, since a
 // silent `return` is this code's entire error-handling strategy and a refactor that turned one into a throw or a write
-// would look green everywhere else. Moved from packages/retroplug/test/menu/asset-file-actions-carts.test.ts (part
-// 6d-1). The images are staged synthetic ones (./fixtures.js, with an idle loop).
+// would look green everywhere else. The images are staged synthetic ones (./fixtures.js, with an idle loop).
 import { test, expect, bootSession, menuModel, type MenuNode } from "retroplug-cli";
 import { stage } from "./rig.js";
 import { risaRomFull, withBootLoop } from "./fixtures.js";

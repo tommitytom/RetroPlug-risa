@@ -2,7 +2,6 @@
 // objects land at their exact WRAM strides, and coverage of the pre-v7 instrument migration writeWorking applies
 // (mirroring seq_data_save_load), on synthetic records of ./saves.ts. All pure-TS, no emulator. The byte-identity
 // round trip of a record risa itself wrote, and the v5 upgrade of risa's own instrument, are ./oracle.test.ts.
-// Moved from packages/risa/ts/test/working.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { DMC_KIT, songModel, songRecord } from "./saves.js";

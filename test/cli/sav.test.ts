@@ -1,7 +1,6 @@
 // risa save-catalog reader: the listings, the layout choice and the container normalization, on the synthetic
 // batteries of ./saves.ts (written by the pack's own codec, at the record versions the real saves held). The cases
 // that compare a listing with risa's own analyzer output are ./oracle.test.ts.
-// Moved from packages/risa/ts/test/sav.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 import { currentOne, legacyOne, srm } from "./saves.js";

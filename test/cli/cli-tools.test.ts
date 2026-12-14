@@ -2,7 +2,6 @@
 // registry without them. The pack's tools land after the shell's and the packages' (the index lists them last), and
 // their summaries, help and index rows are the recorded ones (./recorded-help.json, the text and rows the binary
 // printed before the tools left it). The tools are the cli half's default export; the index is a spawned `--help`.
-// Moved from packages/retroplug/test/cli/cli-carts.test.ts (part 6d-1).
 import { test, expect, bootSession } from "retroplug-cli";
 import { cli, cliHalf, packFile } from "./rig.js";
 

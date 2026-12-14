@@ -2,7 +2,6 @@
 // arm/clock/stop bytes. Mirrors the former native gtest (packages/native/test/n8/Edio.test.cpp's
 // RisaSyncTranslator cases) byte-for-byte, and the arm packets are the golden values from the node test
 // ./sync-node.test.ts (top -> F9 52 00 00 00; ppq 64 -> F9 52 01 00 00; 23-not-24 clocks after start).
-// Moved from packages/risa/ts/test/risa-sync-translator.test.ts (part 6d-1).
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 
