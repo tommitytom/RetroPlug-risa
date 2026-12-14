@@ -6,5 +6,6 @@ import { risaRomTool } from "./risaRom";
 
 export { n8SyncTool } from "./n8Sync";
 export { risaRomTool } from "./risaRom";
+export { resolvePath, sampleName } from "./paths";
 
 export default defineCliTools([risaRomTool, n8SyncTool]);

@@ -19,6 +19,7 @@
 import type { CliHost, CliTool } from "@retroplug/core/cliTool";
 import type { KitEffect } from "@retroplug/dsp/kitContract";
 import type { RisaDmcSampleSpec, RisaKitCompileSpec } from "../kitFormat";
+import { resolvePath, sampleName } from "./paths";
 import { NO_SLOT_REASON } from "@retroplug/dsp/kitContract";
 import { encodeWav } from "@retroplug/dsp/wav";
 import {
@@ -112,14 +113,6 @@ function fallbacks(args: string[]): Fallbacks {
     loop: has(args, "--loop"),
     normalize: !has(args, "--no-normalize"),
   };
-}
-
-function sampleName(file: string): string {
-  return file.slice(file.lastIndexOf("/") + 1).replace(/\.[^.]*$/, "");
-}
-function resolvePath(baseFile: string, p: string): string {
-  if (p.startsWith("/")) return p;
-  return baseFile.slice(0, baseFile.lastIndexOf("/") + 1) + p;
 }
 
 type BuildSource = string | { file: string; name?: string; offset?: number; length?: number; effects?: KitEffect[]; rate?: number; loop?: boolean; normalize?: boolean };
