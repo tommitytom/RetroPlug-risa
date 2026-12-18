@@ -3,8 +3,8 @@
 # ts/ and of the tests (test/cli, test/parity) against the SDK's declarations, the pack (its TS halves), checks on what
 # it carries and imports, then the CLI tests (test/cli) and the exact goldens (test/parity, deterministic) on the SDK's
 # retroplug-cli with the Mesen release mesen.json pins and the built pack, and last the .rppack. The repo's CI runs it
-# on every pack platform against the SDK sdk.json pins and mesen.json's Mesen, and RetroPlug's CI against the SDK and
-# the Mesen pack each of its own runs makes (its risa-downstream job, through RETROPLUG_MESEN_PACK).
+# on every pack platform against the SDK sdk.json pins and mesen.json's Mesen, and retroplug-packs' packs-ci against a
+# chosen RetroPlug commit's SDK and the Mesen pack the same run builds (handed over through RETROPLUG_MESEN_PACK).
 #
 #   tools/ci.sh <sdk dir> <build dir>
 #
