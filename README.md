@@ -47,8 +47,9 @@ SDK's CMake config wants one, though the pack compiles nothing; on Windows run i
   archive (the pack index's values). A pack loads only at exactly RetroPlug's API level, so an SDK past the pinned
   Mesen's level waits for a Mesen release at the new level.
 
-RetroPlug's own CI builds this repo at the commit its `.github/downstream/risa.json` pins (its `risa-downstream` job),
-against each run's SDK and the Mesen that run builds.
+retroplug-packs' `packs-ci` builds this repo (its default branch, or the ref a dispatch's `source_refs` names) against
+a chosen RetroPlug commit's SDK and the Mesen it builds in the same run; it runs the public cases only, so the full run
+below is what holds the ROM-gated ones before `sdk.json` moves.
 
 ## The tests
 

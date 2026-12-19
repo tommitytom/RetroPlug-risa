@@ -2,13 +2,16 @@
 
 Rules only. How packs load, the hosts and the test tiers are RetroPlug's docs
 (https://github.com/tommitytom/RetroPlug, `spec/`); this repo builds on its own against RetroPlug's pack SDK (README,
-How it builds), and RetroPlug's CI builds it too, at the commit RetroPlug's `.github/downstream/risa.json` pins.
+How it builds), and retroplug-packs' `packs-ci` builds it too, at its default branch (or a `source_refs` ref) against a
+chosen RetroPlug commit's SDK.
 
 ## Workflow
 
 - **Don't push or open PRs without an explicit ask**, and commits carry no `Co-Authored-By` trailer and no attribution.
 - **`sdk.json` pins the RetroPlug commit whose CI built the SDK this repo builds against**: bump it deliberately, only
-  to a commit with a green `build.yml` run (its artifacts last 90 days; an expired pin is re-run there or bumped).
+  to a commit with a green `build.yml` run (its artifacts last 90 days; an expired pin is re-run there or bumped),
+  and only after the full run (README, The tests) passes against that SDK and the pinned Mesen: the ROM-gated cases
+  and goldens run nowhere else, since retroplug-packs' `packs-ci` runs only the public ones.
   **`mesen.json` pins the Mesen release the tests run on**, with the index's four SHA-256s; bump both together.
 - **`tools/ci.sh` is what CI runs**; run it before pushing, and the full run (README, The tests) before a release.
 - **A published version never changes and `pack.json`'s `source` never changes**: a fix is a new version, released
@@ -52,12 +55,12 @@ How it builds), and RetroPlug's CI builds it too, at the commit RetroPlug's `.gi
   bounded pump ends its session after about 10 s ("session did not complete"), which a slow host reaches.
 - **A golden mismatch is a real change to the audio, never noise.** `test/parity` runs as its own invocation with
   `RETROPLUG_DETERMINISTIC=1`. The goldens are `linux-x64-gnu13`'s bytes: under `RP_PARITY_REQUIRE_TARGET=1`,
-  `RP_RENDER_GOLDEN_REQUIRE_TARGET=1` and `RP_KIT_GOLDEN_REQUIRE_TARGET=1` (the linux-x64 leg here, and RetroPlug's
-  `risa-downstream`) every case must match on target; elsewhere a case must agree with itself. The ROM-gated goldens
-  run only in the full run, on that target. A change of this repo's own that moves a golden re-records it on the
+  `RP_RENDER_GOLDEN_REQUIRE_TARGET=1` and `RP_KIT_GOLDEN_REQUIRE_TARGET=1` (the linux-x64 leg here, and
+  retroplug-packs' `packs-ci`) every case must match on target; elsewhere a case must agree with itself. The ROM-gated
+  goldens run only in the full run, on that target. A change of this repo's own that moves a golden re-records it on the
   target in the same commit.
 - **The goldens ride RetroPlug's CLI and Mesen.** A RetroPlug or Mesen change that moves them is re-recorded on a branch
-  here against the SDK (and the Mesen) built from that change, in the full run; RetroPlug points
-  `.github/downstream/risa.json` at the branch commit, so its `risa-downstream` job proves the public ones; once
+  here against the SDK (and the Mesen) built from that change, in the full run; retroplug-packs' `packs-ci`, dispatched
+  against that RetroPlug commit with `source_refs` naming the branch (`risa=<branch>`), proves the public ones; once
   RetroPlug's run is green and a Mesen release carries any Mesen change, the branch bumps `sdk.json` (and `mesen.json`)
   and merges to `main`. `main` never holds a golden no run has proved.
