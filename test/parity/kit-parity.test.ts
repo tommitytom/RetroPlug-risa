@@ -2,7 +2,7 @@
 // nes/dmcKitFormat under risa's id, and this file holds that registration to golden/kit-edges.json's two DMC rows,
 // recorded from the compiler (RetroPlug's kit-edges.json, which holds the rest, carries the same rows). It compiles two
 // of RetroPlug's kit-compile kits through the format the driver dispatches (`compileKitFormat("risa", spec)`) and
-// through the app half's shared module (`compileNesDmcKit` on the session backend's offline runner, the same queue),
+// through the app part's shared module (`compileNesDmcKit` on the session backend's offline runner, the same queue),
 // holds the two banks equal on every host, then holds the bank to its record (its size everywhere, its hash on
 // `linux-x64-gnu13`). RP_KIT_GOLDEN_REQUIRE_TARGET=1 refuses a host that is not the target. The sources are
 // synthesised, as RetroPlug's kit-compile's are, so it needs no resources tree.

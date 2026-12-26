@@ -7,6 +7,6 @@ import { overlayView } from "./overlayView";
 
 export default defineViews({ views: [overlayView] });
 
-// The overlay and the toggle the views half ships, as named exports for the pack's own tests (test/cli/ui-views).
+// The overlay and the toggle the views part ships, as named exports for the pack's own tests (test/cli/ui-views).
 export { overlayView } from "./overlayView";
 export { risaDebug, risaDebugOverlay } from "./debugOverlay";

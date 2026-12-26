@@ -34,9 +34,9 @@ chosen RetroPlug commit's SDK.
 
 ## The pack
 
-- **TypeScript only**: the app, ui, views, cli and protocol halves import only RetroPlug's contract modules
+- **TypeScript only**: the app, ui, views, cli and protocol parts import only RetroPlug's contract modules
   (`retroplug.requires`: core, dsp, n8, tracker, ui) and zod; its node types are `rp.risa.*`. `tools/ci.sh` holds which
-  host modules the halves import and which they bundle.
+  host modules the parts import and which they bundle.
 - **`pack.json`'s cart rule is held to `isRisaRomHeader` by `test/cli/rom-rules.test.ts`**: change them together.
 - **`ts/runtime/symbols.generated.ts` is `tools/gen-symbols.mjs`'s**: never hand-edit an address; a new risa version's
   are certified on its released ROM (`test/cli/layout-230.test.ts`), in the full run.

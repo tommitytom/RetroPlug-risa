@@ -1,10 +1,10 @@
 // risa's debug overlay over a fake host: the lines the overlay draws, asserted over a synthetic RAM image; no display,
 // no emulator.
 import { test, expect } from "retroplug-cli";
-import { app, viewsHalf } from "./rig.js";
+import { app, viewsPart } from "./rig.js";
 
 const { resolveRisaLayout } = await app();
-const { overlayView, risaDebug, risaDebugOverlay } = await viewsHalf();
+const { overlayView, risaDebug, risaDebugOverlay } = await viewsPart();
 
 // The host contract's shapes a fake of this view's two groups fills, local: the real types are the shell's.
 type SystemInfo = {

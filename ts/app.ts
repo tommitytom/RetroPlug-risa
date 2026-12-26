@@ -22,8 +22,8 @@ export default definePackage({
   kitFormats: [RISA_KIT_FORMAT],
 });
 
-// The cart's own code, as named exports of this half: its tests (test/cli, test/parity) import only the SDK and the
-// pack's halves, never a path into ts/, so what they hold is what the pack ships. A contract value a test needs at run
+// The cart's own code, as named exports of this part: its tests (test/cli, test/parity) import only the SDK and the
+// pack's parts, never a path into ts/, so what they hold is what the pack ships. A contract value a test needs at run
 // time (workingSongTargets, OfflineRunError) and the shared DMC compiler the pack bundles are passed through.
 export {
   CURRENT_LAYOUT, LEGACY_LAYOUT, chooseCatalogLayout, decodeRecord, decodeSongName, deleteRecord, encodeRecord,

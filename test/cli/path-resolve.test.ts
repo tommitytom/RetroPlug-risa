@@ -3,9 +3,9 @@
 // path uses. The Windows runner hands the tool drive-letter paths, which a slash-only check glued onto the manifest's
 // folder. A pure case: no ROM, no resources tree.
 import { test, expect } from "retroplug-cli";
-import { cliHalf } from "./rig.js";
+import { cliPart } from "./rig.js";
 
-const { resolvePath, sampleName } = await cliHalf();
+const { resolvePath, sampleName } = await cliPart();
 
 test("an absolute path stays as written: POSIX, drive letter with either slash, UNC", () => {
   const spec = "D:/a/b/spec.json";

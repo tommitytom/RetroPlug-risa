@@ -35,7 +35,7 @@ batteries beside them, and `<dir>/roms/risa/fixtures/` (the saves and the golden
 
 `tools/fetch-sdk.sh .retroplug-sdk` fetches the RetroPlug pack SDK `sdk.json` pins (`gh` signed in; or
 `RETROPLUG_SDK_ARCHIVE=<archive>` for a local one), then `tools/ci.sh .retroplug-sdk build-ci` does what CI does: the
-typecheck of `ts/` and of the tests, the pack and what its halves import, the CLI tests and the goldens on the Mesen
+typecheck of `ts/` and of the tests, the pack and what its parts import, the CLI tests and the goldens on the Mesen
 release `mesen.json` pins (`tools/fetch-mesen.sh`; `RETROPLUG_MESEN_PACK=<folder>` tests on another Mesen), and
 `build-ci/packs/risa-<version>.rppack`. It needs CMake 3.27+, Ninja, Node 22, curl and a C and C++ compiler (the
 SDK's CMake config wants one, though the pack compiles nothing; on Windows run it from the MSVC environment).
