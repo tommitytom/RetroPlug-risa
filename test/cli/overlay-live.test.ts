@@ -1,13 +1,13 @@
-// The risa debug overlay's readout over a LIVE core: the released 2.2.1 PAL ROM is booted, and the views half's readout
+// The risa debug overlay's readout over a LIVE core: the released 2.2.1 PAL ROM is booted, and the views part's readout
 // (the one the overlay strip draws) reads the system's work RAM and its ROM and names the version it identifies, as the
 // strip shows it. The readout's lines over synthetic RAM and the toggle are ui-views.test.ts's. Skips, counted, when
 // the resources tree (`-- --resources <dir>`) holds no released ROM.
 import { test, expect, bootSession, MemoryRegion } from "retroplug-cli";
-import { app, releasedRom, stage, viewsHalf } from "./rig.js";
+import { app, releasedRom, stage, viewsPart } from "./rig.js";
 
 const s = bootSession();
 const { identifyRisaVersion } = await app();
-const { overlayView } = await viewsHalf();
+const { overlayView } = await viewsPart();
 
 /** A host member the readout never calls: a view reaching for one more fails here. */
 function unused(): never {

@@ -1,5 +1,5 @@
 // risa's kit bank format: tracker's NES DMC bank under risa's id, as its tool and the driver compile it. The pack
-// registers the format (its app half's `kitFormats`), the driver dispatches `compileKitFormat("risa", spec)` to it, and
+// registers the format (its app part's `kitFormats`), the driver dispatches `compileKitFormat("risa", spec)` to it, and
 // the pack's compiler is the shared DMC composition the kit goldens hold (test/parity/kit-parity.test.ts holds the
 // registration to the kit-edges bytes on the real engine).
 import { test, expect, bootSession, keepAlive, type OfflineRunRequest, type OfflineRunResult } from "retroplug-cli";
@@ -50,7 +50,7 @@ function peakOf(a: Float32Array): number {
 }
 
 test("the pack registers tracker's DMC format under risa, and the driver dispatches it", async () => {
-  // The registration: the pack's app half contributes exactly its format, under the id the driver dispatches by.
+  // The registration: the pack's app part contributes exactly its format, under the id the driver dispatches by.
   const formats = A.default.kitFormats;
   expect(formats.length).toBe(1);
   expect(formats[0]).toBe(RISA_KIT_FORMAT);

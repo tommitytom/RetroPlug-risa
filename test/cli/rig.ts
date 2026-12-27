@@ -1,6 +1,6 @@
 // What risa's CLI tests share: the resources tree a run may name (`retroplug-cli test test/cli -- --resources <dir>`:
 // the local tree holding risa's released ROMs, its demo batteries and the risa-written saves the oracle cases read,
-// which no repo carries), the CLI itself as a child (its render and risa-rom tools), the pack's halves by name, and a
+// which no repo carries), the CLI itself as a child (its render and risa-rom tools), the pack's parts by name, and a
 // file of the pack's folder. Not a *.test.ts, so the harness strips it beside the tests and runs none of it.
 import { hostArgs, keepAlive, MemoryRegion, skip, type Session } from "retroplug-cli";
 
@@ -131,13 +131,13 @@ export function wavSamples(bytes: Uint8Array): Float32Array {
   throw new Error("not a WAV with a data chunk");
 }
 
-/** The pack's halves, by name (the CLI's pack loader serves them): the app half's named exports, the views and ui
- *  halves' (the overlay, the toggle), the cli half's tools, and the protocol half's node definitions in its
+/** The pack's parts, by name (the CLI's pack loader serves them): the app part's named exports, the views and ui
+ *  parts' (the overlay, the toggle), the cli part's tools, and the protocol part's node definitions in its
  *  manifest's order. */
 export const app = (): Promise<any> => import("pack:risa/app");
-export const viewsHalf = (): Promise<any> => import("pack:risa/views");
-export const uiHalf = (): Promise<any> => import("pack:risa/ui");
-export const cliHalf = (): Promise<any> => import("pack:risa/cli");
+export const viewsPart = (): Promise<any> => import("pack:risa/views");
+export const uiPart = (): Promise<any> => import("pack:risa/ui");
+export const cliPart = (): Promise<any> => import("pack:risa/cli");
 export const protocolNodes = async (): Promise<any[]> => (await import("pack:risa/protocol")).default;
 
 /** A file of the pack's folder (the run's working directory), as JSON. */

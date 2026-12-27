@@ -1,4 +1,4 @@
-// rp.risa.sync (ts/risaSyncNode.ts) as this pack's protocol half ships it, driven through the SDK's NodeRig: the DAW
+// rp.risa.sync (ts/risaSyncNode.ts) as this pack's protocol part ships it, driven through the SDK's NodeRig: the DAW
 // transport as risa's host-sync byte stream on its `bytes` output (the 5-byte F9 locate, FA start, F8 clocks at 24
 // PPQN, FC stop), into the N8 FIFO a 2.3.0 build reads. The locate arithmetic's pure cases are ./sync-locate.test.ts's.
 import { test, expect, bootSession, NodeRig, type BlockSpec, type Sent } from "retroplug-cli";
@@ -8,8 +8,8 @@ const s = bootSession();
 const [risaSyncNode] = await protocolNodes();
 const RISA_SYNC_NODE_TYPE: string = packFile(s, "pack.json").provides.nodeTypes[0];
 
-test("the protocol half defines rp.risa.sync alone, which risa-sync places", async () => {
-  // The halves tool builds the half from package.json's protocol member; pack.json provides the type it defines.
+test("the protocol part defines rp.risa.sync alone, which risa-sync places", async () => {
+  // The parts tool builds the part from package.json's protocol member; pack.json provides the type it defines.
   expect((await protocolNodes()).map((n) => n.id)).toEqual(["rp.risa.sync"]);
   expect(packFile(s, "pack.json").provides.nodeTypes).toEqual(["rp.risa.sync"]);
   expect(packFile(s, "package.json").retroplug.protocol.roles).toEqual({ "risa-sync": "rp.risa.sync" });

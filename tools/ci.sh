@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds and tests risa's RetroPlug pack on its own against a RetroPlug pack SDK (tools/fetch-sdk.sh): the typecheck of
-# ts/ and of the tests (test/cli, test/parity) against the SDK's declarations, the pack (its TS halves), checks on what
+# ts/ and of the tests (test/cli, test/parity) against the SDK's declarations, the pack (its TS parts), checks on what
 # it carries and imports, then the CLI tests (test/cli) and the exact goldens (test/parity, deterministic) on the SDK's
 # retroplug-cli with the Mesen release mesen.json pins and the built pack, and last the .rppack. The repo's CI runs it
 # on every pack platform against the SDK sdk.json pins and mesen.json's Mesen, and retroplug-packs' packs-ci against a
@@ -59,7 +59,7 @@ else
 	echo "ci: no resources tree (RISA_RESOURCES unset): the public set, each gated file its count of skips"
 fi
 
-# The typecheck: the SDK's tsconfig extended over ts/ as the halves are bundled, then over the tests with ES2022
+# The typecheck: the SDK's tsconfig extended over ts/ as the parts are bundled, then over the tests with ES2022
 # modules (they await at top level) and the pack: modules declared, written into the build folder so nothing of it is
 # tracked, and run with the TypeScript the SDK installed. Written by node, which gets the paths in the platform's own
 # form (Git bash's /d/a/... is not one on Windows) and escapes them for JSON.
@@ -100,23 +100,23 @@ cmake --build "$build" --target "retroplug-$id-pack" -j "$jobs" || fail "the pac
 
 pack="$build/packs/$id/$version"
 node -e '
-const h = Object.keys(require(process.argv[1]).halves).sort().join(",");
-if (h !== "app,cli,protocol,ui,views") { console.error("halves are " + h); process.exit(1); }' "$pack/pack.json" ||
-	fail "pack.json's halves are not app, cli, protocol, ui and views"
+const h = Object.keys(require(process.argv[1]).parts).sort().join(",");
+if (h !== "app,cli,protocol,ui,views") { console.error("parts are " + h); process.exit(1); }' "$pack/pack.json" ||
+	fail "pack.json's parts are not app, cli, protocol, ui and views"
 cmp -s "$here/LICENSE" "$pack/LICENSE" || fail "the pack's LICENSE was not staged"
-# What the halves import and what they bundle: the host's kit jobs, kit chain and N8 bridge are imported (the modules
-# the host provides a pack); dsp's packing and tracker's NES font are bundled; the protocol half is import-free and
+# What the parts import and what they bundle: the host's kit jobs, kit chain and N8 bridge are imported (the modules
+# the host provides a pack); dsp's packing and tracker's NES font are bundled; the protocol part is import-free and
 # registers its one node.
 holds() { grep -Eq "$2" "$pack/js/$1" || fail "js/$1 does not hold $3"; }
 lacks() { if grep -Eq "$2" "$pack/js/$1"; then fail "js/$1 holds $3"; fi; }
 holds app.js 'from ?"@retroplug/dsp/kitJobs"' "an import of @retroplug/dsp/kitJobs"
 holds app.js 'from ?"@retroplug/dsp/chain"' "an import of @retroplug/dsp/chain"
-lacks app.js 'from ?"@retroplug/dsp/pack"' "an import of @retroplug/dsp/pack (the halves bundle it)"
-lacks app.js 'from ?"@retroplug/tracker/nes/font"' "an import of @retroplug/tracker/nes/font (the halves bundle it)"
+lacks app.js 'from ?"@retroplug/dsp/pack"' "an import of @retroplug/dsp/pack (the parts bundle it)"
+lacks app.js 'from ?"@retroplug/tracker/nes/font"' "an import of @retroplug/tracker/nes/font (the parts bundle it)"
 holds cli.js 'from ?"@retroplug/n8/bridge"' "an import of @retroplug/n8/bridge"
 lacks protocol.js '(^|[^A-Za-z_])import[ {"(]' "an import"
 holds protocol.js 'rp\.risa\.sync' "the node type rp.risa.sync"
-echo "ci: the halves and the LICENSE are staged, and the halves import what the host provides"
+echo "ci: the parts and the LICENSE are staged, and the parts import what the host provides"
 
 mesen="${RETROPLUG_MESEN_PACK:-}"
 if [ -z "$mesen" ]; then

@@ -1,18 +1,18 @@
-// risa's CLI tools (risa-rom and n8-sync), which come with the pack's cli half: the shell's own CLI tests hold the
+// risa's CLI tools (risa-rom and n8-sync), which come with the pack's cli part: the shell's own CLI tests hold the
 // registry without them. The pack's tools land after the shell's and the packages' (the index lists them last), and
 // their summaries, help and index rows are the recorded ones (./recorded-help.json, the text and rows the binary
-// printed before the tools left it). The tools are the cli half's default export; the index is a spawned `--help`.
+// printed before the tools left it). The tools are the cli part's default export; the index is a spawned `--help`.
 import { test, expect, bootSession } from "retroplug-cli";
-import { cli, cliHalf, packFile } from "./rig.js";
+import { cli, cliPart, packFile } from "./rig.js";
 
 const s = bootSession();
 const recorded = packFile(s, "test/cli/recorded-help.json");
 
 const CART_TOOLS = ["risa-rom", "n8-sync"];
 
-/** The tools the pack's cli half contributes, in its order. */
+/** The tools the pack's cli part contributes, in its order. */
 const packTools = async (): Promise<{ name: string; summary: string; help: string }[]> =>
-  [...(await cliHalf()).default];
+  [...(await cliPart()).default];
 
 /** The lines of the index a spawned `retroplug-cli --help` prints. */
 async function indexLines(): Promise<string[]> {
