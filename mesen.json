@@ -1,10 +1,10 @@
 {
   "repo": "tommitytom/RetroPlug-mesen",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "sha256": {
-    "linux-x64": "2ab9f953a53a4ea9b859f92f1180f3a211593f92d19b0eac312c731ff0eac8aa",
-    "linux-arm64": "f5a1abca9e5c3f809b5dbe6ec9e0001a8991cfc5f32bf45dd14644c366bb7579",
-    "macos-universal": "4c3101ddf2636801372e2b5e486d03f64fffeb6201de26aa693525dbb17ed995",
-    "windows-x64": "0580902ce4e75b1d27c267731332df0d818edf2fe76cb77e9d7298d42d062322"
+    "linux-x64": "703a1c14e4745b9b9d78275116287c77126284b53c98b0dfea231266b1db03e1",
+    "linux-arm64": "5574d1f2ce4aa89cc914550dc759ee05c35ae92c665424394ac8c372ddf88632",
+    "macos-universal": "80a58401f38c8ab74f0723fca3630646bb5d16aa14885845ddc5b76c9e04a716",
+    "windows-x64": "f9d03c08794381acc5f7107ab6165b6070c2fdb1b9acd80b1308a9c440de68ed"
   }
 }
